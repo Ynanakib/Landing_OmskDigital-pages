@@ -12,7 +12,7 @@ const spaces=[
 {title:'Офисы для вашей команды.',description:'Рабочие помещения на четырёх этажах. По проекту: 458 м² офисов на первом этаже, 1 976 м² на втором, 1 850 м² на третьем, 2 000 м² на четвёртом.',image:'slide-14-3.webp',alt:'Проектная планировка первого этажа',caption:'План первого этажа · проект',metric:'4',unit:'этажа с офисами'},
 {title:'Гибкое место для работы.',description:'На третьем этаже предусмотрен коворкинг площадью 44 м². Число рабочих мест, оснащение и условия доступа уточняются.',image:'floor-3.webp',alt:'Проектная планировка третьего этажа с зоной коворкинга',caption:'План третьего этажа · проект',metric:'44',unit:'м² по проекту'},
 {title:'Пространство для общих событий.',description:'Конгрессно-выставочный зал на первом этаже: 434 м² и 235 мест. Предусмотрена трансформация пространства для разных форматов мероприятий.',image:'hall.webp',alt:'Проектная визуализация конгрессно-выставочного зала',caption:'Визуализация зала',metric:'235',unit:'мест по проекту'},
-{title:'Продуманная территория.',description:'В концепции благоустройства предусмотрено около 80 парковочных мест и велопарковка. Фактическое число мест и условия доступа требуют подтверждения.',image:'slide-11-0.webp',alt:'Проектная схема парковки',caption:'Схема парковки · проект',metric:'≈80',unit:'парковочных мест в концепции'}
+{title:'Продуманная территория.',description:'В проекте благоустройства предусмотрено 80 парковочных мест. Условия доступа уточняются.',image:'slide-11-0.webp',alt:'Проектная схема парковки',caption:'Схема парковки · проект',metric:'80',unit:'парковочных мест по проекту'}
 ];
 const tabs=$$('[data-space]');
 function selectSpace(index,focus=false){const item=spaces[index];tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});if(focus)tabs[index].focus();$('#space-panel').setAttribute('aria-labelledby',tabs[index].id);$('#space-title').textContent=item.title;$('#space-description').textContent=item.description;$('#space-image').src='./assets/'+item.image;$('#space-image').alt=item.alt;$('#space-caption').textContent=item.caption;setMetric(item.metric);$('#space-unit').textContent=item.unit;}
@@ -41,7 +41,7 @@ try{
 
 /* Появление при прокрутке. Без JS и при reduced-motion всё видно сразу. */
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-const revealItems=$$('.section-kicker, .editorial h2, .editorial-copy, .split-heading h2, .split-heading > p, .audiences article, .facts > div, .space-panel, .floor-details, .connection-map, .services article, .progress-grid figure, .project-note, .team-card, .team-note, .inquiry-copy, #hosted-contact');
+const revealItems=$$('.section-kicker, .editorial h2, .editorial-copy, .split-heading h2, .split-heading > p, .audiences article, .facts > div, .space-panel, .floor-details, .connection-map, .services article, .progress-grid figure, .project-note, .director, .project-team, .inquiry-copy, #hosted-contact');
 let revealObserver;
 if('IntersectionObserver' in window&&!motion.matches){
  revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
