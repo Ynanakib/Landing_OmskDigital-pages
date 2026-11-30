@@ -1,5 +1,52 @@
 'use strict';
 
+let activeCompany;
+let companyPinned = false;
+
+function closeCompanyNote() {
+  if (!activeCompany) return;
+  activeCompany.open = false;
+  activeCompany.classList.remove('note-above');
+  activeCompany = undefined;
+  companyPinned = false;
+}
+
+function openCompanyNote(company, pinned) {
+  if (activeCompany !== company) {
+    closeCompanyNote();
+    activeCompany = company;
+    company.open = true;
+    const note = company.querySelector('.project-company-note').getBoundingClientRect();
+    const companyTop = company.getBoundingClientRect().top;
+    company.classList.toggle('note-above', note.bottom > innerHeight && companyTop >= note.height);
+  }
+  companyPinned = pinned;
+}
+
+document.querySelectorAll('.project-company').forEach(company => {
+  company.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse' && !companyPinned) openCompanyNote(company, false);
+  });
+  company.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse' && activeCompany === company && !companyPinned) closeCompanyNote();
+  });
+  company.querySelector('summary').addEventListener('click', event => {
+    event.preventDefault();
+    if (activeCompany === company && companyPinned) closeCompanyNote();
+    else openCompanyNote(company, true);
+  });
+});
+
+function closeCompanyNoteOutside(event) {
+  if (activeCompany && !activeCompany.contains(event.target)) closeCompanyNote();
+}
+
+document.addEventListener('pointerdown', closeCompanyNoteOutside);
+document.addEventListener('focusin', closeCompanyNoteOutside);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeCompanyNote();
+});
+
 const floorPlans = document.querySelector('.floor-plans');
 const floors = [...floorPlans.querySelectorAll('input[name="floor"]')];
 const floorViews = floors.map(floor => document.getElementById(floor.getAttribute('aria-controls')));
