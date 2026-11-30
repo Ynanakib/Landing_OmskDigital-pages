@@ -1,95 +1,164 @@
 'use strict';
-const $ = (s, scope = document) => scope.querySelector(s);
-const $$ = (s, scope = document) => [...scope.querySelectorAll(s)];
-const menu = $('.menu');
-function closeMenu(){ $('.nav').classList.remove('open'); menu.setAttribute('aria-expanded','false'); menu.setAttribute('aria-label','Открыть меню'); }
-menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';$('.nav').classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');});
-$$('.nav a').forEach(a=>a.addEventListener('click',closeMenu));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();}});
-window.matchMedia('(min-width:851px)').addEventListener('change',e=>{if(e.matches)closeMenu();});
-$$('[data-audience]').forEach(a=>a.addEventListener('click',()=>{const radio=$('input[name="audience"][value="'+a.dataset.audience+'"]');if(radio)radio.checked=true;}));
-const spaces=[
-{title:'Офисы для вашей команды.',description:'Рабочие помещения на четырёх этажах. По проекту: 458 м² офисов на первом этаже, 1 976 м² на втором, 1 850 м² на третьем, 2 000 м² на четвёртом.',image:'slide-14-3.webp',alt:'Проектная планировка первого этажа',caption:'План первого этажа · проект',metric:'4',unit:'этажа с офисами'},
-{title:'Гибкое место для работы.',description:'На третьем этаже предусмотрен коворкинг площадью 44 м². Число рабочих мест, оснащение и условия доступа уточняются.',image:'floor-3.webp',alt:'Проектная планировка третьего этажа с зоной коворкинга',caption:'План третьего этажа · проект',metric:'44',unit:'м² по проекту'},
-{title:'Пространство для общих событий.',description:'Конгрессно-выставочный зал на первом этаже: 434 м² и 235 мест. Предусмотрена трансформация пространства для разных форматов мероприятий.',image:'hall.webp',alt:'Проектная визуализация конгрессно-выставочного зала',caption:'Визуализация зала',metric:'235',unit:'мест по проекту'},
-{title:'Продуманная территория.',description:'В проекте благоустройства предусмотрено 80 парковочных мест. Условия доступа уточняются.',image:'slide-11-0.webp',alt:'Проектная схема парковки',caption:'Схема парковки · проект',metric:'80',unit:'парковочных мест по проекту'}
-];
-const tabs=$$('[data-space]');
-function selectSpace(index,focus=false){const item=spaces[index];tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});if(focus)tabs[index].focus();$('#space-panel').setAttribute('aria-labelledby',tabs[index].id);$('#space-title').textContent=item.title;$('#space-description').textContent=item.description;$('#space-image').src='./assets/'+item.image;$('#space-image').alt=item.alt;$('#space-caption').textContent=item.caption;setMetric(item.metric);$('#space-unit').textContent=item.unit;}
-tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>selectSpace(i));tab.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%tabs.length;if(e.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;if(e.key==='Home')next=0;if(e.key==='End')next=tabs.length-1;if(next!==undefined){e.preventDefault();selectSpace(next,true);}});});
-$('.image-expand').addEventListener('click',()=>{const src=$('#space-image');$('#dialog-image').src=src.src;$('#dialog-image').alt=src.alt;$('#dialog-caption').textContent=$('#space-caption').textContent;$('#image-dialog').showModal();});
 
-$$('dialog').forEach(dialog=>{dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});});
-$('.grid-toggle').addEventListener('click',e=>{const show=!document.body.classList.contains('show-grid');document.body.classList.toggle('show-grid',show);e.currentTarget.setAttribute('aria-pressed',String(show));});
+const floorPlans = document.querySelector('.floor-plans');
+const floors = [...floorPlans.querySelectorAll('input[name="floor"]')];
+const floorViews = floors.map(floor => document.getElementById(floor.getAttribute('aria-controls')));
+const floorStatus = floorPlans.querySelector('.floor-status');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+let currentFloor = floors.findIndex(floor => floor.checked);
+let transition;
+let pendingFloor;
+let autoplayStopped = false;
+let autoplayTimer;
+let carouselVisible = !('IntersectionObserver' in window);
 
-/* Официальная форма: ответы и подтверждение отправки обрабатывает Яндекс. */
-const contactConfig=window.OMSK_CONTACT;
-const host=$('#hosted-contact');
-const frame=$('#yandex-inquiry');
-try{
- const url=new URL(contactConfig.url);
- if(url.protocol!=='https:'||url.hostname!=='forms.yandex.ru'||url.username||url.password||!/^\/(u|cloud)\/[a-zA-Z0-9_-]+\/?$/.test(url.pathname))throw new Error('Invalid form URL');
- const publicUrl=new URL(url);publicUrl.searchParams.delete('iframe');
- host.querySelector('.hosted-open').href=publicUrl.href;
- url.searchParams.set('iframe','1');
- if(frame.src!==url.href)frame.src=url.href;
- frame.name='ya-form-'+url.pathname.split('/').filter(Boolean).at(-1);
-}catch{
- frame.hidden=true;
- host.querySelector('.hosted-message').textContent='Форма временно недоступна. Пожалуйста, попробуйте позже.';
-}
-
-/* Появление при прокрутке. Без JS и при reduced-motion всё видно сразу. */
-const motion=matchMedia('(prefers-reduced-motion: reduce)');
-const revealItems=$$('.section-kicker, .editorial h2, .editorial-copy, .split-heading h2, .split-heading > p, .audiences article, .facts > div, .space-panel, .floor-details, .connection-map, .services article, .progress-grid figure, .project-note, .director, .project-team, .inquiry-copy, #hosted-contact');
-let revealObserver;
-if('IntersectionObserver' in window&&!motion.matches){
- revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  if(entry.isIntersecting){entry.target.classList.remove('reveal-pending');entry.target.classList.add('revealed');revealObserver.unobserve(entry.target);}
- }),{threshold:.08,rootMargin:'0px 0px -24px 0px'});
- revealItems.forEach((el,i)=>{
-  if(el.getBoundingClientRect().top>innerHeight-24){el.classList.add('reveal-pending');el.style.setProperty('--reveal-delay',((i%3)*55)+'ms');revealObserver.observe(el);}
- });
- document.addEventListener('focusin',e=>{
-  const parent=e.target.closest('.reveal-pending');if(parent){parent.classList.remove('reveal-pending');revealObserver.unobserve(parent);}
- });
-}
-const countFrames=new WeakMap();
-const numberFormat=new Intl.NumberFormat('ru-RU');
-function finalCount(el){return (el.dataset.countPrefix||'')+numberFormat.format(Number(el.dataset.count));}
-function animateCounter(el){
- if(countFrames.has(el))cancelAnimationFrame(countFrames.get(el));
- const target=Number(el.dataset.count);
- if(!Number.isFinite(target))return;
- el.setAttribute('aria-label',finalCount(el));
- if(motion.matches){el.textContent=finalCount(el);return;}
- const start=performance.now(),duration=720;
- el.textContent=(el.dataset.countPrefix||'')+'0';
- function tick(now){
-  const progress=Math.min(1,(now-start)/duration);
-  const value=Math.round(target*(1-Math.pow(1-progress,3)));
-  el.textContent=(el.dataset.countPrefix||'')+numberFormat.format(value);
-  if(progress<1)countFrames.set(el,requestAnimationFrame(tick));else{el.textContent=finalCount(el);countFrames.delete(el);}
- }
- countFrames.set(el,requestAnimationFrame(tick));
-}
-function setMetric(value){
- const el=$('#space-metric');
- el.dataset.count=value.replace(/[^0-9]/g,'');
- el.dataset.countPrefix=value.startsWith('≈')?'≈':'';
- animateCounter(el);
-}
-let countObserver;
-if('IntersectionObserver' in window&&!motion.matches){
- countObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  if(entry.isIntersecting){animateCounter(entry.target);countObserver.unobserve(entry.target);}
- }),{threshold:.45});
- $$('[data-count]').forEach(el=>countObserver.observe(el));
-}
-motion.addEventListener('change',e=>{
- if(e.matches){
-  revealObserver?.disconnect();countObserver?.disconnect();
-  revealItems.forEach(el=>el.classList.remove('reveal-pending'));
-  $$('[data-count]').forEach(el=>{if(countFrames.has(el))cancelAnimationFrame(countFrames.get(el));el.textContent=finalCount(el);});
- }
+floorViews.forEach((view, index) => {
+  view.classList.toggle('is-active', index === currentFloor);
+  view.inert = index !== currentFloor;
 });
+floorPlans.classList.add('floor-plans--enhanced');
+
+function showFloor(index, direction) {
+  if (transition) {
+    pendingFloor = { index, direction };
+    floors[currentFloor].checked = true;
+    return;
+  }
+  if (index === currentFloor) return;
+
+  const outgoing = floorViews[currentFloor];
+  const incoming = floorViews[index];
+  outgoing.classList.remove('is-active');
+  outgoing.inert = true;
+  incoming.classList.add('is-active');
+  incoming.inert = false;
+  currentFloor = index;
+  floors[index].checked = true;
+  if (autoplayStopped) floorStatus.textContent = 'Показан ' + floors[index].getAttribute('aria-label');
+
+  if (motion.matches || !incoming.animate) return;
+
+  outgoing.classList.add('is-leaving');
+  const timing = { duration: 420, easing: 'cubic-bezier(.2, .65, .2, 1)', fill: 'both' };
+  const leave = outgoing.animate(
+    { transform: ['translateX(0)', `translateX(${-direction * 100}%)`] },
+    timing
+  );
+  transition = incoming.animate(
+    { transform: [`translateX(${direction * 100}%)`, 'translateX(0)'] },
+    timing
+  );
+  transition.onfinish = () => {
+    outgoing.classList.remove('is-leaving');
+    leave.cancel();
+    transition.cancel();
+    transition = undefined;
+    if (!pendingFloor) return;
+    const next = pendingFloor;
+    pendingFloor = undefined;
+    showFloor(next.index, next.direction);
+  };
+}
+
+function selectFloor(index, direction) {
+  autoplayStopped = true;
+  clearTimeout(autoplayTimer);
+  showFloor(index, direction);
+}
+
+function adjacentFloor(index, step) {
+  return (index + step + floors.length) % floors.length;
+}
+
+function scheduleAutoplay() {
+  clearTimeout(autoplayTimer);
+  if (autoplayStopped || motion.matches || !carouselVisible || document.hidden || floorPlans.matches(':focus-within')) return;
+
+  autoplayTimer = setTimeout(() => {
+    showFloor(adjacentFloor(currentFloor, 1), 1);
+    scheduleAutoplay();
+  }, 6000);
+}
+
+floorPlans.querySelectorAll('[data-floor-step]').forEach(button => {
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    const step = Number(button.dataset.floorStep);
+    const selected = pendingFloor?.index ?? currentFloor;
+    selectFloor(adjacentFloor(selected, step), step);
+  });
+});
+
+floors.forEach((floor, index) => {
+  floor.addEventListener('click', () => selectFloor(index, index > currentFloor ? 1 : -1));
+  floor.addEventListener('keydown', event => {
+    let next;
+    let direction;
+    switch (event.key) {
+      case 'ArrowLeft':
+      case 'ArrowUp':
+        direction = -1;
+        next = adjacentFloor(index, direction);
+        break;
+      case 'ArrowRight':
+      case 'ArrowDown':
+        direction = 1;
+        next = adjacentFloor(index, direction);
+        break;
+      case 'Home':
+        next = 0;
+        direction = -1;
+        break;
+      case 'End':
+        next = floors.length - 1;
+        direction = 1;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    selectFloor(next, direction);
+    floors[next].focus({ preventScroll: true });
+  });
+});
+
+motion.addEventListener('change', event => {
+  if (event.matches) transition?.finish();
+  scheduleAutoplay();
+});
+document.addEventListener('visibilitychange', scheduleAutoplay);
+floorPlans.addEventListener('focusin', scheduleAutoplay);
+floorPlans.addEventListener('focusout', () => queueMicrotask(scheduleAutoplay));
+
+if ('IntersectionObserver' in window) {
+  const carouselObserver = new IntersectionObserver(([entry]) => {
+    carouselVisible = entry.isIntersecting;
+    scheduleAutoplay();
+  });
+  carouselObserver.observe(floorPlans.querySelector('.floor-stage'));
+}
+scheduleAutoplay();
+
+if (!motion.matches && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      target.classList.remove('reveal-pending');
+      target.classList.add('revealed');
+      observer.unobserve(target);
+    });
+  }, { threshold: 0.12 });
+
+  const sections = document.querySelectorAll('[data-reveal]');
+  sections.forEach(section => {
+    if (section.getBoundingClientRect().top < window.innerHeight) return;
+    section.classList.add('reveal-pending');
+    observer.observe(section);
+  });
+
+  motion.addEventListener('change', event => {
+    if (!event.matches) return;
+    observer.disconnect();
+    sections.forEach(section => section.classList.remove('reveal-pending'));
+  });
+}

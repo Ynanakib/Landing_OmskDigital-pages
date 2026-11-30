@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700"
+     role="img" xml:lang="ru" aria-labelledby="plan-title plan-desc">
+  <title id="plan-title">Планировка. 3 этаж</title>
+  <desc id="plan-desc">Проектная схема. Выделенные зоны: офисы резидентов, переговорные, коворкинг, инновационно-технологический центр, серверные.</desc>
+  <style>
+    /* Измените значение переменной, чтобы перекрасить заливку и контур зоны. */
+    :root {
+      --num4: #312f8f;
+      --num5: #415357;
+      --num6: #ab1f2a;
+      --num7: #881319;
+      --num8: #36bd71;
+    }
+    #num4 { fill: var(--num4); stroke: var(--num4); }
+    #num5 { fill: var(--num5); stroke: var(--num5); }
+    #num6 { fill: var(--num6); stroke: var(--num6); }
+    #num7 { fill: var(--num7); stroke: var(--num7); }
+    #num8 { fill: var(--num8); stroke: var(--num8); }
+  </style>
+
+  <rect width="1200" height="700" fill="#ffffff"/>
+  <path id="footprint" d="M42 82H1134V299H851V369H337V656H42Z"
+        fill="#f7f6f2" stroke="#66665f" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <g id="walls" fill="none" stroke="#b7b8b1" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M191 223V179H251"/>
+    <path d="M191 223H42"/>
+    <path d="M42 296H119V362H42"/>
+    <path d="M191 330H237V420H151V390"/>
+    <path d="M191 420V586"/>
+    <path d="M191 447H237V517H154V470H191"/>
+    <path d="M42 586H337"/>
+    <path d="M223 586V656"/>
+    <path d="M260 274H300V361H260"/>
+    <path d="M260 446H337"/>
+    <path d="M260 477H312V518H260"/>
+    <path d="M260 618H337"/>
+    <path d="M300 179V223H333"/>
+    <path d="M333 270V369"/>
+    <path d="M333 320H372"/>
+    <path d="M628 224V295H698V369"/>
+    <path d="M698 224V295H734V224"/>
+    <path d="M698 340H769"/>
+  </g>
+
+  <g id="zones" fill-opacity=".17" fill-rule="evenodd" stroke-width="3" stroke-linejoin="round">
+    <g id="num4" fill="#312f8f" stroke="#312f8f">
+      <title>Офисы резидентов</title>
+      <path d="M42 82H260V179H251V222H260V656H42Z M151 333H192V390H151Z"/>
+      <path d="M334 82H476V192H403V152H334Z"/>
+      <path d="M476 82H560V192H476Z"/>
+      <path d="M560 82H699V153H631V192H560Z"/>
+      <path d="M699 82H771V192H699Z"/>
+      <path d="M844 82H915V192H844Z"/>
+      <path d="M915 82H987V192H915Z"/>
+      <path d="M987 82H1134V222H987Z"/>
+      <path d="M333 224H476V369H372V270H333Z"/>
+      <path d="M476 224H588V323H629V369H476Z"/>
+      <path d="M769 222H851V368H769Z"/>
+      <path d="M915 222H1134V299H915Z"/>
+    </g>
+    <g id="num5" fill="#415357" stroke="#415357">
+      <title>Переговорные</title>
+      <path d="M251 179H300V222H251Z"/>
+      <path d="M151 333H192V390H151Z"/>
+      <path d="M851 222H915V299H851Z"/>
+    </g>
+    <g id="num6" fill="#ab1f2a" stroke="#ab1f2a">
+      <title>Коворкинг</title>
+      <path d="M264 82H332V153H264Z"/>
+    </g>
+    <g id="num7" fill="#881319" stroke="#881319" fill-opacity=".25">
+      <title>Инновационно-технологический центр</title>
+      <path d="M771 82H844V192H771Z"/>
+    </g>
+    <g id="num8" fill="#36bd71" stroke="#36bd71">
+      <title>Серверные</title>
+      <path d="M334 152H403V192H334Z"/>
+      <path d="M631 153H699V192H631Z"/>
+    </g>
+  </g>
+
+  <defs>
+    <g id="marker-4">
+      <circle r="24" fill="var(--num4)"/>
+      <text fill="#fff">4</text>
+    </g>
+    <g id="marker-5">
+      <circle r="24" fill="var(--num5)"/>
+      <text fill="#fff">5</text>
+    </g>
+    <g id="marker-6">
+      <circle r="24" fill="var(--num6)"/>
+      <text fill="#fff">6</text>
+    </g>
+    <g id="marker-7">
+      <circle r="24" fill="var(--num7)"/>
+      <text fill="#fff">7</text>
+    </g>
+    <g id="marker-8">
+      <circle r="24" fill="var(--num8)"/>
+      <text fill="#fff" stroke="#1b1b19" stroke-width="2.5" paint-order="stroke fill">8</text>
+    </g>
+  </defs>
+  <g id="markers" aria-hidden="true" font-family="Lato, Arial, sans-serif" font-size="29" font-weight="700"
+     text-anchor="middle" dominant-baseline="central">
+    <use href="#marker-4" x="151" y="435"/>
+    <use href="#marker-4" x="480" y="297"/>
+    <use href="#marker-4" x="557" y="133"/>
+    <use href="#marker-4" x="810" y="295"/>
+    <use href="#marker-4" x="1011" y="182"/>
+    <use href="#marker-5" transform="translate(275.5 200.5) scale(0.75)"/>
+    <use href="#marker-5" transform="translate(171.5 361.5) scale(0.7)"/>
+    <use href="#marker-5" x="883" y="260.5"/>
+    <use href="#marker-6" x="298" y="117.5"/>
+    <use href="#marker-7" x="807.5" y="137"/>
+    <use href="#marker-8" transform="translate(368.5 172) scale(0.7)"/>
+    <use href="#marker-8" transform="translate(665 172.5) scale(0.7)"/>
+  </g>
+
+  <g id="labels" font-family="Lato, Arial, sans-serif" fill="#66665f" font-size="16">
+    <text x="42" y="43" font-size="24" fill="#1b1b19">3 этаж</text>
+    <text x="588" y="43" text-anchor="middle">ул. Рабиновича</text>
+    <text transform="translate(1164 190) rotate(90)" text-anchor="middle">ул. Гусарова</text>
+  </g>
+</svg>

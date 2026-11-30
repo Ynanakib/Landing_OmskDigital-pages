@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700"
+     role="img" xml:lang="ru" aria-labelledby="plan-title plan-desc">
+  <title id="plan-title">Планировка. 4 этаж</title>
+  <desc id="plan-desc">Проектная схема. Выделенные зоны: офисы резидентов, серверные.</desc>
+  <style>
+    /* Измените значение переменной, чтобы перекрасить заливку и контур зоны. */
+    :root {
+      --num4: #312f8f;
+      --num8: #36bd71;
+    }
+    #num4 { fill: var(--num4); stroke: var(--num4); }
+    #num8 { fill: var(--num8); stroke: var(--num8); }
+  </style>
+
+  <rect width="1200" height="700" fill="#ffffff"/>
+  <path id="footprint" d="M42 82H1134V309H850V375H339V670H42Z"
+        fill="#f7f6f2" stroke="#66665f" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <g id="walls" fill="none" stroke="#b7b8b1" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M287 225V193H335"/>
+    <path d="M335 225V375"/>
+    <path d="M335 300H376"/>
+    <path d="M335 367H376"/>
+    <path d="M264 455H339"/>
+    <path d="M264 481H315V523H264"/>
+    <path d="M42 596H339"/>
+    <path d="M233 596V670"/>
+    <path d="M264 630H339"/>
+    <path d="M629 227V300H700V373"/>
+    <path d="M700 227V300H731V227"/>
+    <path d="M700 328H769"/>
+  </g>
+
+  <g id="zones" fill-opacity=".17" fill-rule="evenodd" stroke-width="3" stroke-linejoin="round">
+    <g id="num4" fill="#312f8f" stroke="#312f8f">
+      <title>Офисы резидентов</title>
+      <path d="M42 82H335V226H42Z"/>
+      <path d="M42 226H301V370H42Z"/>
+      <path d="M42 370H264V670H42Z"/>
+      <path d="M335 82H476V194H405V154H335Z"/>
+      <path d="M476 82H557V194H476Z"/>
+      <path d="M557 82H700V154H630V194H557Z"/>
+      <path d="M700 82H771V194H700Z"/>
+      <path d="M771 82H842V194H771Z"/>
+      <path d="M842 82H912V194H842Z"/>
+      <path d="M912 82H984V194H912Z"/>
+      <path d="M984 82H1134V309H912V227H984Z"/>
+      <path d="M376 226H590V328H630V373H376Z"/>
+      <path d="M769 227H912V309H850V373H769Z"/>
+    </g>
+    <g id="num8" fill="#36bd71" stroke="#36bd71">
+      <title>Серверные</title>
+      <path d="M335 154H405V194H335Z"/>
+      <path d="M630 154H700V194H630Z"/>
+    </g>
+  </g>
+
+  <defs>
+    <g id="marker-4">
+      <circle r="24" fill="var(--num4)"/>
+      <text fill="#fff">4</text>
+    </g>
+    <g id="marker-8">
+      <circle r="24" fill="var(--num8)"/>
+      <text fill="#fff" stroke="#1b1b19" stroke-width="2.5" paint-order="stroke fill">8</text>
+    </g>
+  </defs>
+  <g id="markers" aria-hidden="true" font-family="Lato, Arial, sans-serif" font-size="29" font-weight="700"
+     text-anchor="middle" dominant-baseline="central">
+    <use href="#marker-4" x="465" y="169"/>
+    <use href="#marker-4" x="489" y="300"/>
+    <use href="#marker-8" transform="translate(370 174) scale(0.7)"/>
+    <use href="#marker-8" transform="translate(665 174) scale(0.7)"/>
+  </g>
+
+  <g id="labels" font-family="Lato, Arial, sans-serif" fill="#66665f" font-size="16">
+    <text x="42" y="43" font-size="24" fill="#1b1b19">4 этаж</text>
+    <text x="588" y="43" text-anchor="middle">ул. Рабиновича</text>
+    <text transform="translate(1164 196) rotate(90)" text-anchor="middle">ул. Гусарова</text>
+  </g>
+</svg>
