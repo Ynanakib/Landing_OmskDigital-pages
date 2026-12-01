@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700"
+     role="img" xml:lang="ru" aria-labelledby="plan-title plan-desc">
+  <title id="plan-title">4 этаж · Помещения и проектные площади</title>
+  <desc id="plan-desc">№ 401, офис, 280,0 м²; № 402, офис, 234,6 м²; № 403, офис, 420,42 м²; № 414, офис, 186,01 м²; № 423, офис, 99,1 м²; № 425, офис, 262,5 м²; № 426, офис, 108,2 м²; № 427, офис, 114,6 м²; № 429, офис, 78,9 м²; № 430, офис, 71,5 м²; № 431, офис, 86,1 м². Доступность помещений уточняется.</desc>
+  <style>
+    @font-face {
+      font-family: Montserrat;
+      src: url("./fonts/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCtr6Ew-.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: Lato;
+      src: url("./fonts/S6uyw4BMUTPHvxk.ttf") format("truetype");
+    }
+    text { font-family: Lato, Arial, sans-serif; fill: #1b1b19; }
+    .heading, .room-area, .legend-title { font-family: Montserrat, Arial, sans-serif; }
+    .heading { font-size: 40px; }
+    .note, .street { font-size: 15px; fill: #66665f; }
+    .legend { font-size: 20px; }
+    .legend-title { font-size: 27px; }
+    .rule { fill: none; stroke: #d5d3cd; }
+    .outline { fill: #eae9e3; stroke: #66665f; stroke-width: 2.5; stroke-linejoin: round; }
+    .context { fill: none; stroke: #b4b2ab; stroke-width: 1.35; stroke-linejoin: round; }
+    .room path { stroke-width: 1.75; stroke-linejoin: round; }
+    .room text { text-anchor: middle; }
+    .room-number { font-size: 15px; fill: #66665f; }
+    .room-area { font-size: 23px; }
+    .office path, .office.swatch { fill: #f0e4e3; stroke: #871418; }
+    .food path, .food.swatch { fill: #f7f6f2; stroke: #66665f; }
+    .special path, .special.swatch { fill: #fff; stroke: #871418; stroke-dasharray: 5 3; }
+  </style>
+
+  <rect width="1200" height="700" fill="#fff"/>
+  <path class="rule" d="M46 79H1110"/>
+  <text x="46" y="59" class="heading">4 этаж</text>
+  <text x="1110" y="42" class="note" text-anchor="end">Проектный план</text>
+  <text x="1110" y="63" class="note" text-anchor="end">Площади в м²</text>
+  <text x="585" y="98" class="street" text-anchor="middle">ул. Рабиновича</text>
+  <text transform="translate(1137 213) rotate(90)" class="street" text-anchor="middle">ул. Гусарова</text>
+
+  <g transform="translate(46 107) scale(.8) translate(-89 -63)">
+    <path class="outline" d="M90 63H1418V347H1077V429H455V779H93V438H90Z"/>
+    <g class="context" aria-hidden="true">
+      <path d="M362 426H447V680H323V769 M362 516H412V545 M362 595H421V545H412 M421 595H447 M323 716H447"/>
+      <path d="M407 243H447V416 M447 298H497V416 M447 298V245H501V417"/>
+      <path d="M717 244H802V334H888V417 M802 244H976V298H888V334 M888 298V417 M861 334V375H888"/>
+      <path d="M832 244V330 M853 244V330 M924 244V298"/>
+      <path d="M446 157H532V206H446Z M803 157H861V206H803Z"/>
+    </g>
+    <g id="room-401" class="room office">
+      <title>№ 401 · Офис · 280,0 м²</title>
+      <path d="M102 74H446V206H407V243H102Z"/>
+      <text x="266" y="151" class="room-number">№ 401</text>
+      <text x="266" y="173" class="room-area">280,0</text>
+    </g>
+    <g id="room-402" class="room office">
+      <title>№ 402 · Офис · 234,6 м²</title>
+      <path d="M102 243H407V377H361V416H102Z"/>
+      <text x="231" y="320" class="room-number">№ 402</text>
+      <text x="231" y="342" class="room-area">234,6</text>
+    </g>
+    <g id="room-403" class="room office">
+      <title>№ 403 · Офис · 420,42 м²</title>
+      <path d="M102 416H361V682H323V769H102Z"/>
+      <text x="224" y="546" class="room-number">№ 403</text>
+      <text x="224" y="568" class="room-area">420,42</text>
+    </g>
+    <g id="room-414" class="room office">
+      <title>№ 414 · Офис · 186,01 м²</title>
+      <path d="M501 244H717V417H501Z"/>
+      <text x="603" y="320" class="room-number">№ 414</text>
+      <text x="603" y="342" class="room-area">186,01</text>
+    </g>
+    <g id="room-423" class="room office">
+      <title>№ 423 · Офис · 99,1 м²</title>
+      <path d="M976 266H1018V275H1078V243H1146V337H1070V417H976Z"/>
+      <text x="1026" y="336" class="room-number">№ 423</text>
+      <text x="1026" y="358" class="room-area">99,1</text>
+    </g>
+    <g id="room-425" class="room office">
+      <title>№ 425 · Офис · 262,5 м²</title>
+      <path d="M1232 74H1407V337H1146V243H1218V206H1232Z"/>
+      <text x="1327" y="200" class="room-number">№ 425</text>
+      <text x="1327" y="222" class="room-area">262,5</text>
+    </g>
+    <g id="room-426" class="room office">
+      <title>№ 426 · Офис · 108,2 м²</title>
+      <path d="M1062 74H1232V206H1062Z"/>
+      <text x="1147" y="135" class="room-number">№ 426</text>
+      <text x="1147" y="157" class="room-area">108,2</text>
+    </g>
+    <g id="room-427" class="room office">
+      <title>№ 427 · Офис · 114,6 м²</title>
+      <path d="M890 74H1062V206H890Z"/>
+      <text x="977" y="135" class="room-number">№ 427</text>
+      <text x="977" y="157" class="room-area">114,6</text>
+    </g>
+    <g id="room-429" class="room office">
+      <title>№ 429 · Офис · 78,9 м²</title>
+      <path d="M730 74H890V157H803V206H730Z"/>
+      <text x="794" y="113" class="room-number">№ 429</text>
+      <text x="794" y="135" class="room-area">78,9</text>
+    </g>
+    <g id="room-430" class="room office">
+      <title>№ 430 · Офис · 71,5 м²</title>
+      <path d="M616 74H730V206H616Z"/>
+      <text x="673" y="135" class="room-number">№ 430</text>
+      <text x="673" y="157" class="room-area">71,5</text>
+    </g>
+    <g id="room-431" class="room office">
+      <title>№ 431 · Офис · 86,1 м²</title>
+      <path d="M446 74H616V206H532V157H446Z"/>
+      <text x="533" y="113" class="room-number">№ 431</text>
+      <text x="533" y="135" class="room-area">86,1</text>
+    </g>
+  </g>
+
+  <g class="legend">
+    <text x="424" y="454" class="legend-title">Помещения на плане</text>
+    <path class="rule" d="M424 469H1110"/>
+    <rect class="office swatch" x="424" y="483" width="24" height="16"/>
+    <text x="462" y="497">11 офисов</text>
+    <text x="1110" y="497" text-anchor="end">1 941,93 м²</text>
+    <path class="rule" d="M424 508H1110"/>
+    <text x="424" y="537" class="note">Доступность помещений и условия аренды уточняются.</text>
+  </g>
+</svg>

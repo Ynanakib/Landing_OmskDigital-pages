@@ -38,7 +38,7 @@ document.querySelectorAll('.project-company').forEach(company => {
 });
 
 function closeCompanyNoteOutside(event) {
-  if (activeCompany && !activeCompany.contains(event.target)) closeCompanyNote();
+  if (activeCompany && !event.target.closest('.project-company')) closeCompanyNote();
 }
 
 document.addEventListener('pointerdown', closeCompanyNoteOutside);
@@ -81,7 +81,7 @@ function showFloor(index, direction) {
   incoming.inert = false;
   currentFloor = index;
   floors[index].checked = true;
-  if (autoplayStopped) floorStatus.textContent = 'Показан ' + floors[index].getAttribute('aria-label');
+  if (autoplayStopped) floorStatus.textContent = floors[index].getAttribute('aria-label');
 
   if (motion.matches || !incoming.animate) return;
 
@@ -107,9 +107,13 @@ function showFloor(index, direction) {
   };
 }
 
-function selectFloor(index, direction) {
+function stopAutoplay() {
   autoplayStopped = true;
   clearTimeout(autoplayTimer);
+}
+
+function selectFloor(index, direction) {
+  stopAutoplay();
   showFloor(index, direction);
 }
 
@@ -185,6 +189,41 @@ if ('IntersectionObserver' in window) {
   carouselObserver.observe(floorPlans.querySelector('.floor-stage'));
 }
 scheduleAutoplay();
+
+const planDialog = document.querySelector('.plan-dialog');
+if (typeof planDialog.showModal === 'function') {
+  const planTitle = planDialog.querySelector('#plan-dialog-title');
+  const planNote = planDialog.querySelector('.plan-dialog-note');
+  const planScroll = planDialog.querySelector('.plan-dialog-scroll');
+  const planZoom = planDialog.querySelector('[data-plan-zoom]');
+  const planImage = new Image();
+  let planOpener;
+
+  function setPlanZoom(zoomed) {
+    planZoom.setAttribute('aria-pressed', String(zoomed));
+    planScroll.classList.toggle('is-zoomed', zoomed);
+    if (!zoomed) planScroll.scrollTo(0, 0);
+  }
+
+  floorPlans.querySelectorAll('[data-plan-title]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      stopAutoplay();
+      planOpener = link;
+      planTitle.textContent = link.dataset.planTitle;
+      const generalPlan = link.closest('.floor-view--site');
+      planNote.hidden = Boolean(generalPlan);
+      planImage.alt = generalPlan ? generalPlan.querySelector('.plan-image').alt : link.dataset.planTitle;
+      planImage.src = link.href;
+      planScroll.append(planImage);
+      planDialog.showModal();
+      setPlanZoom(false);
+    });
+  });
+  planZoom.addEventListener('click', () => setPlanZoom(planZoom.getAttribute('aria-pressed') === 'false'));
+  planDialog.addEventListener('close', () => planOpener.focus({ preventScroll: true }));
+}
 
 if (!motion.matches && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
