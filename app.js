@@ -24,9 +24,10 @@ function openCompanyNote(company, pinned) {
   companyPinned = pinned;
 }
 
+const wideTeam = matchMedia('(min-width: 651px)');
 document.querySelectorAll('.project-company').forEach(company => {
   company.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse' && !companyPinned) openCompanyNote(company, false);
+    if (wideTeam.matches && event.pointerType === 'mouse' && !companyPinned) openCompanyNote(company, false);
   });
   company.addEventListener('pointerleave', event => {
     if (event.pointerType === 'mouse' && activeCompany === company && !companyPinned) closeCompanyNote();
@@ -239,6 +240,7 @@ if (typeof planDialog.showModal === 'function') {
   const planScroll = planDialog.querySelector('.plan-dialog-scroll');
   const planZoom = planDialog.querySelector('[data-plan-zoom]');
   const planImage = new Image();
+  planImage.className = 'media-frame';
   let planOpener;
 
   function setPlanZoom(zoomed) {
@@ -275,6 +277,7 @@ if (typeof sitePlanDialog.showModal === 'function') {
   let x;
   let y;
 
+  image.className = 'media-frame';
   image.draggable = false;
   viewport.append(image);
 
