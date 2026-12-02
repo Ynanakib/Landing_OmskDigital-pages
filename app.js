@@ -236,7 +236,6 @@ document.querySelectorAll('[data-carousel]').forEach(setupCarousel);
 const planDialog = document.querySelector('.plan-dialog');
 if (typeof planDialog.showModal === 'function') {
   const planTitle = planDialog.querySelector('#plan-dialog-title');
-  const planNote = planDialog.querySelector('.plan-dialog-note');
   const planScroll = planDialog.querySelector('.plan-dialog-scroll');
   const planZoom = planDialog.querySelector('[data-plan-zoom]');
   const planImage = new Image();
@@ -254,9 +253,6 @@ if (typeof planDialog.showModal === 'function') {
       event.preventDefault();
       planOpener = link;
       planTitle.textContent = link.dataset.planTitle;
-      const sitePlan = Boolean(link.closest('.site-plans'));
-      planNote.hidden = sitePlan;
-      planDialog.classList.toggle('is-site-plan', sitePlan);
       planImage.alt = link.dataset.planTitle;
       planImage.src = link.href;
       planScroll.append(planImage);
@@ -266,6 +262,141 @@ if (typeof planDialog.showModal === 'function') {
   });
   planZoom.addEventListener('click', () => setPlanZoom(planZoom.getAttribute('aria-pressed') === 'false'));
   planDialog.addEventListener('close', () => planOpener.focus({ preventScroll: true }));
+}
+
+const sitePlanDialog = document.querySelector('.site-plan-dialog');
+if (typeof sitePlanDialog.showModal === 'function') {
+  const viewport = sitePlanDialog.querySelector('.site-plan-viewport');
+  const image = new Image();
+  const pointers = new Map();
+  let opener;
+  let fit;
+  let scale;
+  let x;
+  let y;
+
+  image.draggable = false;
+  viewport.append(image);
+
+  function clamp(value, min, max) {
+    return Math.max(min, Math.min(value, max));
+  }
+
+  function render() {
+    const width = viewport.clientWidth;
+    const height = viewport.clientHeight;
+    const halfWidth = Math.max(width, image.width * scale) / 2;
+    const halfHeight = Math.max(height, image.height * scale) / 2;
+    x = clamp(x, width - halfWidth, halfWidth);
+    y = clamp(y, height - halfHeight, halfHeight);
+    image.style.transform = `translate(${x}px, ${y}px) scale(${scale}) translate(-50%, -50%)`;
+  }
+
+  function reset() {
+    fit = Math.min(viewport.clientWidth / image.width, viewport.clientHeight / image.height);
+    scale = fit;
+    x = viewport.clientWidth / 2;
+    y = viewport.clientHeight / 2;
+    render();
+  }
+
+  function zoom(factor, from, to = from) {
+    const next = clamp(scale * factor, fit, fit * 8);
+    const change = next / scale;
+    x = to.x + (x - from.x) * change;
+    y = to.y + (y - from.y) * change;
+    scale = next;
+    render();
+  }
+
+  function position(event) {
+    const { left, top } = viewport.getBoundingClientRect();
+    return { x: event.clientX - left, y: event.clientY - top };
+  }
+
+  function midpoint(first, second) {
+    return { x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 };
+  }
+
+  document.querySelectorAll('[data-site-plan-title]').forEach(link => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = link;
+      const thumbnail = link.closest('.site-plan-view').querySelector('.site-plan-image');
+      image.width = Number(thumbnail.getAttribute('width'));
+      image.height = Number(thumbnail.getAttribute('height'));
+      image.alt = link.dataset.sitePlanTitle;
+      image.src = link.href;
+      sitePlanDialog.setAttribute('aria-label', image.alt);
+      sitePlanDialog.showModal();
+      reset();
+    });
+  });
+
+  viewport.addEventListener('wheel', event => {
+    event.preventDefault();
+    const pixels = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? viewport.clientHeight : 1);
+    zoom(Math.exp(-clamp(pixels, -240, 240) * .0035), position(event));
+  }, { passive: false });
+
+  viewport.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || pointers.size >= 2) return;
+    pointers.set(event.pointerId, position(event));
+    viewport.setPointerCapture(event.pointerId);
+  });
+
+  viewport.addEventListener('pointermove', event => {
+    const previous = pointers.get(event.pointerId);
+    if (!previous) return;
+    const current = position(event);
+    pointers.set(event.pointerId, current);
+
+    if (pointers.size === 1) {
+      x += current.x - previous.x;
+      y += current.y - previous.y;
+      render();
+      return;
+    }
+
+    const other = [...pointers].find(([id]) => id !== event.pointerId)[1];
+    const previousDistance = Math.hypot(previous.x - other.x, previous.y - other.y);
+    const distance = Math.hypot(current.x - other.x, current.y - other.y);
+    zoom(Math.max(distance, 1) / Math.max(previousDistance, 1), midpoint(previous, other), midpoint(current, other));
+  });
+
+  viewport.addEventListener('lostpointercapture', event => pointers.delete(event.pointerId));
+
+  const panDirections = new Map([
+    ['ArrowLeft', [60, 0]],
+    ['ArrowRight', [-60, 0]],
+    ['ArrowUp', [0, 60]],
+    ['ArrowDown', [0, -60]],
+  ]);
+  viewport.addEventListener('keydown', event => {
+    const direction = panDirections.get(event.key);
+    if (direction) {
+      x += direction[0];
+      y += direction[1];
+      render();
+    } else if (event.key === '0') {
+      reset();
+    } else if (['+', '=', '-'].includes(event.key)) {
+      zoom(event.key === '-' ? 1 / 1.25 : 1.25, { x: viewport.clientWidth / 2, y: viewport.clientHeight / 2 });
+    } else {
+      return;
+    }
+    event.preventDefault();
+  });
+
+  window.addEventListener('resize', () => {
+    if (sitePlanDialog.open) reset();
+  });
+  sitePlanDialog.addEventListener('close', () => {
+    pointers.clear();
+    opener.focus({ preventScroll: true });
+  });
 }
 
 if (!motion.matches && 'IntersectionObserver' in window) {

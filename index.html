@@ -90,7 +90,7 @@
           </details>
           <details class="project-company" name="project-team">
             <summary>
-              <span class="project-company-logo"><img class="logo-telecom" src="./assets/er-telecom.jpg" width="366" height="272" alt="ЭР-Телеком Холдинг"></span>
+              <span class="project-company-logo"><img class="logo-telecom" src="./assets/er-telecom.jpg" width="366" height="85" alt="ЭР-Телеком Холдинг"></span>
               <span class="project-company-role">Якорный резидент</span>
               <span class="project-company-toggle" aria-hidden="true">+</span>
             </summary>
@@ -150,21 +150,41 @@
 
     <section class="section history" id="history" aria-labelledby="history-title">
       <div class="shell">
-        <div class="section-heading"><h2 id="history-title">История места</h2></div>
-        <div class="location-layout">
-          <figure class="map-image">
-            <img src="./assets/omsk-factory-archive.jpg" width="561" height="375" alt="Работницы заводского цеха за сборкой аппаратуры" loading="lazy">
-            <figcaption>Работа в заводском цехе. Архивная фотография</figcaption>
-          </figure>
-          <div class="history-details">
-            <ol class="timeline">
-              <li><strong>1853</strong><span>Мастерские «Сименс и Гальске»</span></li>
-              <li><strong>1941</strong><span>Эвакуация предприятия в Омск</span></li>
-              <li><strong>Сейчас</strong><span>Проект технопарка</span></li>
-            </ol>
-            <p>В проекте — музей завода, фудмолл, магазины и зоны отдыха.</p>
-          </div>
-        </div>
+        <div class="section-heading"><h2 id="history-title">Строим будущее с уважением к прошлому</h2></div>
+        <p class="history-intro">Работайте в месте с историей</p>
+        <ol class="history-steps" aria-label="История места" tabindex="0" role="list">
+          <li>
+            <figure>
+              <img src="./assets/omsk-history-workshops.jpg" width="561" height="374" alt="Историческое изображение мастерских «Сименс и Гальске» в Санкт-Петербурге" loading="lazy">
+              <figcaption><strong>1853 год</strong> — основаны мастерские «Сименс и Гальске» на Васильевском острове в Санкт-Петербурге.</figcaption>
+            </figure>
+            <span class="history-arrow" aria-hidden="true">→</span>
+          </li>
+          <li>
+            <figure>
+              <img src="./assets/omsk-history-factory.jpg" width="560" height="375" alt="Исторический вид завода «Сименс и Гальске»" loading="lazy">
+              <figcaption><strong>Начало XX века</strong> — завод становится флагманом радиотехнической отрасли страны.</figcaption>
+            </figure>
+            <span class="history-arrow" aria-hidden="true">→</span>
+          </li>
+          <li>
+            <figure>
+              <img src="./assets/omsk-factory-archive.jpg" width="561" height="375" alt="Работницы заводского цеха за сборкой аппаратуры" loading="lazy">
+              <figcaption><strong>1941 год</strong> — предприятие эвакуировано в Омск, где 9 сентября начинает работу на новом месте.</figcaption>
+            </figure>
+            <span class="history-arrow" aria-hidden="true">→</span>
+          </li>
+          <li>
+            <figure>
+              <img src="./assets/omsk-history-technopark.jpg" width="560" height="378" alt="Проектный вид восстановленного корпуса «Омск Диджитал»" loading="lazy">
+              <figcaption><strong>Сегодня</strong> — мы сохраняем исторические артефакты завода и продолжаем традиции разработки технологий в лице наших резидентов.</figcaption>
+            </figure>
+          </li>
+        </ol>
+        <figure class="history-interior">
+          <img src="./assets/omsk-history-interior.webp" width="1218" height="974" alt="Визуализация общественного пространства технопарка с сохранёнными кирпичными стенами и колоннами" loading="lazy">
+          <figcaption>Визуализация интерьера технопарка</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -179,44 +199,20 @@
             <button class="floor-arrow floor-arrow--previous" type="button" data-carousel-step="-1" aria-label="Предыдущий план" aria-controls="floor-views" hidden>‹</button>
             <div class="floor-views" id="floor-views">
               <article class="floor-view" id="plan-1">
-                <img class="plan-image" src="./assets/floor-1.svg" width="1200" height="700" alt="План первого этажа. В левом крыле выставочное пространство, конгрессно-выставочный центр и переговорные, в центре офисы, справа помещения для торговли и общепита." loading="lazy">
-                <dl class="area-list" aria-label="Назначение и проектные площади помещений первого этажа">
-                  <div class="zone-reception"><dt><span class="plan-marker" aria-hidden="true">1</span>Ресепшн и многофункциональное выставочное пространство</dt><dd>354 м²</dd></div>
-                  <div class="zone-congress"><dt><span class="plan-marker" aria-hidden="true">2</span>Конгрессно-выставочный центр</dt><dd>434 м²</dd></div>
-                  <div class="zone-services"><dt><span class="plan-marker" aria-hidden="true">3</span>Помещения для торговли и общепита</dt><dd>594 м²</dd></div>
-                  <div class="zone-offices"><dt><span class="plan-marker" aria-hidden="true">4</span>Офисы резидентов</dt><dd>458 м²</dd></div>
-                  <div class="zone-meetings"><dt><span class="plan-marker" aria-hidden="true">5</span>Переговорные комнаты</dt><dd>77 м²</dd></div>
-                  <div class="zone-servers"><dt><span class="plan-marker" aria-hidden="true">8</span>Серверные</dt><dd>13 м²</dd></div>
-                </dl>
-                <p class="plan-actions"><a class="quiet-link" href="./assets/floor-1-detail.svg" data-plan-title="1 этаж · Помещения и проектные площади">Подробный план 1-го этажа</a></p>
+                <img class="plan-image" src="./assets/floor-1-detail.svg" width="1200" height="700" alt="План первого этажа с номерами, назначением и проектными площадями помещений" loading="lazy">
+                <p class="plan-actions"><a class="quiet-link" href="./assets/floor-1-detail.svg" data-plan-title="1 этаж · Помещения и проектные площади">Увеличить план 1-го этажа</a></p>
               </article>
               <article class="floor-view" id="plan-2">
-                <img class="plan-image" src="./assets/floor-2.svg" width="1200" height="700" alt="План второго этажа. Офисы в левом крыле и вдоль коридора, переговорная справа под коридором, две серверные в верхнем ряду офисов." loading="lazy">
-                <dl class="area-list" aria-label="Назначение и проектные площади помещений второго этажа">
-                  <div class="zone-offices"><dt><span class="plan-marker" aria-hidden="true">4</span>Офисы резидентов</dt><dd>1 976 м²</dd></div>
-                  <div class="zone-meetings"><dt><span class="plan-marker" aria-hidden="true">5</span>Переговорные комнаты</dt><dd>33 м²</dd></div>
-                  <div class="zone-servers"><dt><span class="plan-marker" aria-hidden="true">8</span>Серверные</dt><dd>14 м²</dd></div>
-                </dl>
-                <p class="plan-actions"><a class="quiet-link" href="./assets/floor-2-detail.svg" data-plan-title="2 этаж · Помещения и проектные площади">Подробный план 2-го этажа</a></p>
+                <img class="plan-image" src="./assets/floor-2-detail.svg" width="1200" height="700" alt="План второго этажа с номерами, назначением и проектными площадями помещений" loading="lazy">
+                <p class="plan-actions"><a class="quiet-link" href="./assets/floor-2-detail.svg" data-plan-title="2 этаж · Помещения и проектные площади">Увеличить план 2-го этажа</a></p>
               </article>
               <article class="floor-view" id="plan-3">
-                <img class="plan-image" src="./assets/floor-3.svg" width="1200" height="700" alt="План третьего этажа. Коворкинг, технологический центр и две серверные в верхнем ряду. Две переговорные слева, одна справа под коридором." loading="lazy">
-                <dl class="area-list" aria-label="Назначение и проектные площади помещений третьего этажа">
-                  <div class="zone-offices"><dt><span class="plan-marker" aria-hidden="true">4</span>Офисы резидентов</dt><dd>1 850 м²</dd></div>
-                  <div class="zone-meetings"><dt><span class="plan-marker" aria-hidden="true">5</span>Переговорные комнаты</dt><dd>32 м²</dd></div>
-                  <div class="zone-coworking"><dt><span class="plan-marker" aria-hidden="true">6</span>Коворкинг</dt><dd>44 м²</dd></div>
-                  <div class="zone-technology"><dt><span class="plan-marker" aria-hidden="true">7</span>Инновационно-технологический центр</dt><dd>54 м²</dd></div>
-                  <div class="zone-servers"><dt><span class="plan-marker" aria-hidden="true">8</span>Серверные</dt><dd>36 м²</dd></div>
-                </dl>
-                <p class="plan-actions"><a class="quiet-link" href="./assets/floor-3-detail.svg" data-plan-title="3 этаж · Помещения и проектные площади">Подробный план 3-го этажа</a></p>
+                <img class="plan-image" src="./assets/floor-3-detail.svg" width="1200" height="700" alt="План третьего этажа с номерами, назначением и проектными площадями помещений" loading="lazy">
+                <p class="plan-actions"><a class="quiet-link" href="./assets/floor-3-detail.svg" data-plan-title="3 этаж · Помещения и проектные площади">Увеличить план 3-го этажа</a></p>
               </article>
               <article class="floor-view" id="plan-4">
-                <img class="plan-image" src="./assets/floor-4.svg" width="1200" height="700" alt="План четвёртого этажа. Обе серверные в верхнем ряду офисных блоков." loading="lazy">
-                <dl class="area-list" aria-label="Назначение и проектные площади помещений четвёртого этажа">
-                  <div class="zone-offices"><dt><span class="plan-marker" aria-hidden="true">4</span>Офисы резидентов</dt><dd>2 000 м²</dd></div>
-                  <div class="zone-servers"><dt><span class="plan-marker" aria-hidden="true">8</span>Серверные</dt><dd>36 м²</dd></div>
-                </dl>
-                <p class="plan-actions"><a class="quiet-link" href="./assets/floor-4-detail.svg" data-plan-title="4 этаж · Помещения и проектные площади">Подробный план 4-го этажа</a></p>
+                <img class="plan-image" src="./assets/floor-4-detail.svg" width="1200" height="700" alt="План четвёртого этажа с номерами, назначением и проектными площадями помещений" loading="lazy">
+                <p class="plan-actions"><a class="quiet-link" href="./assets/floor-4-detail.svg" data-plan-title="4 этаж · Помещения и проектные площади">Увеличить план 4-го этажа</a></p>
               </article>
             </div>
             <button class="floor-arrow floor-arrow--next" type="button" data-carousel-step="1" aria-label="Следующий план" aria-controls="floor-views" hidden>›</button>
@@ -235,7 +231,7 @@
             <button class="quiet-control" type="button" data-plan-zoom aria-pressed="false">Увеличить</button>
             <form method="dialog"><button class="quiet-control" type="submit" autofocus>Закрыть</button></form>
           </div>
-          <p class="plan-dialog-note" hidden>Здесь показаны отдельные помещения и их проектные площади. Доступность и условия аренды уточняются.</p>
+          <p class="plan-dialog-note">Здесь показаны отдельные помещения и их проектные площади. Доступность и условия аренды уточняются.</p>
           <div class="plan-dialog-scroll" tabindex="0" role="region" aria-label="Изображение плана"></div>
         </dialog>
         <section class="building-systems" aria-labelledby="building-systems-title">
@@ -301,98 +297,104 @@
               <article class="site-plan-view" id="site-plan-01">
                 <h3>Генплан территории</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-01.webp" width="2400" height="1150" alt="Генплан территории" loading="lazy">
-                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-01.webp" data-plan-title="Генплан территории">Увеличить схему</a></p>
+                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-01.webp" data-site-plan-title="Генплан территории">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-02">
                 <h3>Движение транспорта в будни</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-02.webp" width="2400" height="1150" alt="Движение транспорта в будни" loading="lazy">
-                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-02.webp" data-plan-title="Движение транспорта в будни">Увеличить схему</a></p>
+                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-02.webp" data-site-plan-title="Движение транспорта в будни">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-03">
                 <h3>Движение транспорта во время мероприятий</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-03.webp" width="2400" height="1150" alt="Движение транспорта во время мероприятий" loading="lazy">
-                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-03.webp" data-plan-title="Движение транспорта во время мероприятий">Увеличить схему</a></p>
+                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-03.webp" data-site-plan-title="Движение транспорта во время мероприятий">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-04">
                 <h3>Движение пешеходов</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-04.webp" width="2400" height="1150" alt="Движение пешеходов" loading="lazy">
-                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-04.webp" data-plan-title="Движение пешеходов">Увеличить схему</a></p>
+                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-04.webp" data-site-plan-title="Движение пешеходов">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-05">
                 <h3>Проход с улицы Гусарова</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-05.webp" width="2400" height="1698" alt="Проход с улицы Гусарова" loading="lazy">
-                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-05.webp" data-plan-title="Проход с улицы Гусарова">Увеличить схему</a></p>
+                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-05.webp" data-site-plan-title="Проход с улицы Гусарова">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-06">
                 <h3>Вырубка и компенсационная посадка</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-06.webp" width="2400" height="1698" alt="Вырубка и компенсационная посадка" loading="lazy">
-                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-06.webp" data-plan-title="Вырубка и компенсационная посадка">Увеличить схему</a></p>
+                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-06.webp" data-site-plan-title="Вырубка и компенсационная посадка">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-07">
                 <h3>Размещение торговых объектов и деревьев</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-07.webp" width="2400" height="1150" alt="Размещение торговых объектов и деревьев" loading="lazy">
-                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-07.webp" data-plan-title="Размещение торговых объектов и деревьев">Увеличить схему</a></p>
+                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-07.webp" data-site-plan-title="Размещение торговых объектов и деревьев">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-08">
                 <h3>Использование территории зимой</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-08.webp" width="2400" height="1698" alt="Использование территории зимой" loading="lazy">
-                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-08.webp" data-plan-title="Использование территории зимой">Увеличить схему</a></p>
+                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-08.webp" data-site-plan-title="Использование территории зимой">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-09">
                 <h3>Зона мероприятий с шатром</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-09.webp" width="2400" height="1698" alt="Зона мероприятий с шатром" loading="lazy">
-                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-09.webp" data-plan-title="Зона мероприятий с шатром">Увеличить схему</a></p>
+                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-09.webp" data-site-plan-title="Зона мероприятий с шатром">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-10">
                 <h3>Зона мероприятий со сценой</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-10.webp" width="2400" height="1698" alt="Зона мероприятий со сценой" loading="lazy">
-                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-10.webp" data-plan-title="Зона мероприятий со сценой">Увеличить схему</a></p>
+                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-10.webp" data-site-plan-title="Зона мероприятий со сценой">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-11">
                 <h3>Всесезонная терраса</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-11.webp" width="2400" height="1698" alt="Всесезонная терраса" loading="lazy">
-                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-11.webp" data-plan-title="Всесезонная терраса">Увеличить схему</a></p>
+                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-11.webp" data-site-plan-title="Всесезонная терраса">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-12">
                 <h3>Ландшафт и пешеходные дорожки</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-12.webp" width="2400" height="1698" alt="Ландшафт и пешеходные дорожки" loading="lazy">
-                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-12.webp" data-plan-title="Ландшафт и пешеходные дорожки">Увеличить схему</a></p>
+                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-12.webp" data-site-plan-title="Ландшафт и пешеходные дорожки">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-13">
                 <h3>Освещение главной дорожки</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-13.webp" width="2400" height="1698" alt="Освещение главной дорожки" loading="lazy">
-                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-13.webp" data-plan-title="Освещение главной дорожки">Увеличить схему</a></p>
+                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-13.webp" data-site-plan-title="Освещение главной дорожки">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-14">
                 <h3>Освещение и навигация в сквере</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-14.webp" width="2400" height="1698" alt="Освещение и навигация в сквере" loading="lazy">
-                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-14.webp" data-plan-title="Освещение и навигация в сквере">Увеличить схему</a></p>
+                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-14.webp" data-site-plan-title="Освещение и навигация в сквере">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-15">
                 <h3>Скамейки и вазоны</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-15.webp" width="2400" height="1698" alt="Скамейки и вазоны" loading="lazy">
-                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-15.webp" data-plan-title="Скамейки и вазоны">Увеличить схему</a></p>
+                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-15.webp" data-site-plan-title="Скамейки и вазоны">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-16">
                 <h3>Зона спорта и отдыха</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-16.webp" width="2400" height="1698" alt="Зона спорта и отдыха" loading="lazy">
-                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-16.webp" data-plan-title="Зона спорта и отдыха">Увеличить схему</a></p>
+                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-16.webp" data-site-plan-title="Зона спорта и отдыха">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-17">
                 <h3>Оформление ограждения</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-17.webp" width="2400" height="1698" alt="Оформление ограждения" loading="lazy">
-                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-17.webp" data-plan-title="Оформление ограждения">Увеличить схему</a></p>
+                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-17.webp" data-site-plan-title="Оформление ограждения">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-18">
                 <h3>Площадка для контейнеров ТКО</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-18.webp" width="2400" height="1698" alt="Площадка для контейнеров ТКО" loading="lazy">
-                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-18.webp" data-plan-title="Площадка для контейнеров ТКО">Увеличить схему</a></p>
+                <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-18.webp" data-site-plan-title="Площадка для контейнеров ТКО">Увеличить схему</a></p>
               </article>
             </div>
             <button class="floor-arrow floor-arrow--next" type="button" data-carousel-step="1" aria-label="Следующая схема генплана" aria-controls="site-plan-views" hidden>›</button>
           </div>
           <span class="visually-hidden" role="status"></span>
         </fieldset>
+        <dialog class="site-plan-dialog" aria-label="Генплан">
+          <form method="dialog" class="site-plan-controls">
+            <button type="submit" class="quiet-control" autofocus>Закрыть</button>
+          </form>
+          <div class="site-plan-viewport" tabindex="0" role="region" aria-label="Изображение генплана"></div>
+        </dialog>
       </div>
     </section>
 
@@ -420,38 +422,6 @@
           </div>
           <figcaption>Проект реконструкции корпуса и территории завода имени Н. Г. Козицкого.</figcaption>
         </figure>
-      </div>
-    </section>
-
-    <section class="section experience" id="morion" aria-labelledby="morion-title">
-      <div class="shell">
-        <div class="section-heading">
-          <h2 id="morion-title">Опыт Morion Digital</h2>
-          <p class="label">Пермь</p>
-        </div>
-        <h3 id="perm-metrics-title">Пермский технопарк в цифрах</h3>
-        <dl class="metrics experience-metrics" aria-labelledby="perm-metrics-title">
-          <div><dt>Офисные и производственные площади</dt><dd>86 000 <small>м²</small></dd></div>
-          <div><dt>Резидентов</dt><dd>80</dd></div>
-          <div><dt>Мероприятий в год</dt><dd>400+</dd></div>
-          <div><dt>Профессиональных сообществ</dt><dd>10</dd></div>
-        </dl>
-        <div class="experience-photos">
-          <img src="./assets/morion-exhibition.webp" width="761" height="449" alt="Посетители технологической выставки у стенда" loading="lazy">
-          <img src="./assets/morion-visit.webp" width="734" height="432" alt="Участники встречи осматривают рабочее пространство" loading="lazy">
-          <img src="./assets/morion-demo.webp" width="733" height="432" alt="Участники мероприятия общаются у выставочного стенда" loading="lazy">
-          <img src="./assets/morion-panel.webp" width="732" height="431" alt="Участники панельной дискуссии Morion Digital на сцене" loading="lazy">
-        </div>
-        <div class="experience-copy">
-          <div>
-            <h3>Профессиональные сообщества</h3>
-            <p>В практике Morion Digital есть ИТ-клубы, встречи разработчиков и HR-специалистов. Участники обсуждают технологии и найм, а бизнес-инкубатор поддерживает стартапы и инновационные проекты.</p>
-          </div>
-          <div>
-            <h3>Как этот опыт применят в Омске</h3>
-            <p>Команда планирует проводить деловые встречи и развивать профильные клубы, чтобы резидентам было проще находить партнёров для совместных проектов.</p>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -517,7 +487,7 @@
                   <img src="./assets/skolkovo-operator.png" width="307" height="66" alt="" loading="lazy">
                   <p>Региональный оператор «Сколково», входит в реестр ГИСП</p>
                 </div>
-                <div class="scale-status">
+                <div class="scale-status scale-telecom">
                   <img src="./assets/er-telecom-mark.png" width="297" height="58" alt="ЭР-Телеком Холдинг" loading="lazy">
                   <p>Якорный резидент технопарка «Морион Диджитал»</p>
                 </div>
@@ -532,6 +502,24 @@
             <p>Входит в реестр ГИСП технопарков в сфере высоких технологий</p>
           </div>
         </div>
+        <section class="experience" id="morion" aria-label="Опыт Morion Digital в Перми">
+          <div class="experience-photos">
+            <img src="./assets/morion-exhibition.webp" width="761" height="449" alt="Посетители технологической выставки у стенда" loading="lazy">
+            <img src="./assets/morion-visit.webp" width="734" height="432" alt="Участники встречи осматривают рабочее пространство" loading="lazy">
+            <img src="./assets/morion-demo.webp" width="733" height="432" alt="Участники мероприятия общаются у выставочного стенда" loading="lazy">
+            <img src="./assets/morion-panel.webp" width="732" height="431" alt="Участники панельной дискуссии Morion Digital на сцене" loading="lazy">
+          </div>
+          <div class="experience-copy">
+            <div>
+              <h3>Профессиональные сообщества</h3>
+              <p>В практике Morion Digital есть ИТ-клубы, встречи разработчиков и HR-специалистов. Участники обсуждают технологии и найм, а бизнес-инкубатор поддерживает стартапы и инновационные проекты.</p>
+            </div>
+            <div>
+              <h3>Как этот опыт применят в Омске</h3>
+              <p>Команда планирует проводить деловые встречи и развивать профильные клубы, чтобы резидентам было проще находить партнёров для совместных проектов.</p>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -575,7 +563,7 @@
         </ul>
         <div class="contact-layout">
           <div class="director">
-            <img src="./assets/marina-kovaleva.jpg" width="228" height="232" alt="" loading="lazy">
+            <span class="director-portrait"><img src="./assets/marina-kovaleva.jpg" width="228" height="232" alt="" loading="lazy"></span>
             <div>
               <h3>Марина Ковалева</h3><p>Директор технопарка «Омск Диджитал»</p>
               <address>
