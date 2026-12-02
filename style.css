@@ -453,14 +453,10 @@ html:has(.site-plan-dialog[open]) { overflow: hidden; }
 }
 .site-plan-view h3 { font-size: clamp(1.05rem, 2.2vw, 1.55rem); margin-block-end: .75rem; }
 .site-plan-image { width: 100%; height: auto; }
-.site-plans--enhanced .site-plan-view {
-  grid-area: 1 / 1;
-  display: grid;
-  grid-template-rows: auto clamp(12rem, 42vw, 38rem) auto;
-}
+.site-plans--enhanced .site-plan-view { grid-area: 1 / 1; }
 .site-plans--enhanced .site-plan-view:not(:is(.is-active, .is-leaving)) { display: none; }
 .site-plans--enhanced .site-plan-view.is-leaving { pointer-events: none; }
-.site-plans--enhanced .site-plan-image { place-self: center; width: auto; max-height: 100%; }
+.site-plans--enhanced .site-plan-image { height: clamp(12rem, 42vw, 38rem); object-fit: contain; }
 .site-plan-view .plan-actions { padding-block: .6rem .25rem; }
 
 .building-systems {
