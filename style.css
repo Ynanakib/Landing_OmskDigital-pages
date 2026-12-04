@@ -639,6 +639,10 @@ figcaption {
   font-size: clamp(1.25rem, 2.2vw, 2rem);
 }
 
+.history-slider {
+  min-width: 0;
+}
+
 .history-steps {
   --history-gap: clamp(2rem, 3vw, 3.5rem);
   display: grid;
@@ -695,7 +699,6 @@ figcaption {
 }
 
 .floor-stage {
-  --floor-arrow-shift: calc(100% + .5rem);
   position: relative;
   container-type: inline-size;
 }
@@ -746,12 +749,11 @@ figcaption {
 .floor-arrow {
   position: absolute;
   z-index: 1;
-  inset-block-start: 32cqw;
-  inline-size: 44px;
-  block-size: 44px;
+  inset-block-start: var(--floor-arrow-top, 0px);
+  inline-size: clamp(2.75rem, 4vw, 4rem);
+  block-size: var(--floor-arrow-height, 100%);
   padding: 0;
   border: 1px solid var(--wine);
-  border-radius: 50%;
   background: white;
   color: var(--wine);
   font-size: 1.65rem;
@@ -765,16 +767,16 @@ figcaption {
 
 .floor-arrow--previous {
   inset-inline-start: 0;
-  transform: translate(calc(-1 * var(--floor-arrow-shift)), -50%);
 }
 
 .floor-arrow--next {
   inset-inline-end: 0;
-  transform: translate(var(--floor-arrow-shift), -50%);
 }
 
 .floor-views {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
   gap: var(--unit);
   overflow: clip;
 }
@@ -785,6 +787,7 @@ figcaption {
   align-content: start;
   min-width: 0;
   background: white;
+  border: 0;
 }
 
 .plan-image {
@@ -859,17 +862,6 @@ figcaption {
   background: #1b1b19b3;
 }
 
-.plan-dialog-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .4rem 1rem;
-}
-
-.plan-dialog-header h3 {
-  flex: 1 1 15rem;
-}
-
 .quiet-control {
   min-height: 44px;
   padding: .45rem .7rem;
@@ -883,36 +875,15 @@ figcaption {
   border-color: var(--wine);
 }
 
-.plan-dialog-note {
+.plan-note {
   color: var(--muted);
 }
 
-.plan-dialog-scroll {
-  min-height: 0;
-  overflow: auto;
-  overscroll-behavior: contain;
-  border: 1px solid var(--line);
-}
-
-.plan-dialog-scroll:focus-visible {
-  outline-offset: -2px;
-}
-
-.plan-dialog-scroll img {
-  width: 100%;
-  height: auto;
-}
-
-.plan-dialog-scroll.is-zoomed img {
-  width: max(150%, 75rem);
-  max-width: none;
-}
-
-html:has(.site-plan-dialog[open]) {
+html:has(.plan-viewer[open]) {
   overflow: hidden;
 }
 
-.site-plan-dialog {
+.plan-viewer {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -927,12 +898,12 @@ html:has(.site-plan-dialog[open]) {
   color: var(--ink);
 }
 
-.site-plan-dialog[open] {
+.plan-viewer[open] {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
 }
 
-.site-plan-controls {
+.plan-viewer-controls {
   display: flex;
   justify-content: flex-end;
   padding: max(.5rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) .5rem 1rem;
@@ -940,7 +911,7 @@ html:has(.site-plan-dialog[open]) {
   background: white;
 }
 
-.site-plan-viewport {
+.plan-viewer-viewport {
   position: relative;
   min-height: 0;
   overflow: hidden;
@@ -950,15 +921,15 @@ html:has(.site-plan-dialog[open]) {
   cursor: grab;
 }
 
-.site-plan-viewport:active {
+.plan-viewer-viewport:active {
   cursor: grabbing;
 }
 
-.site-plan-viewport:focus-visible {
+.plan-viewer-viewport:focus-visible {
   outline-offset: -2px;
 }
 
-.site-plan-viewport img {
+.plan-viewer-viewport img {
   position: absolute;
   inset: 0 auto auto 0;
   max-width: none;
@@ -999,12 +970,10 @@ html:has(.site-plan-dialog[open]) {
   font: inherit;
 }
 
-.site-plans .floor-arrow {
-  inset-block-start: 50%;
-}
-
 .site-plan-views {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
   gap: var(--unit);
   overflow: clip;
 }
@@ -1012,8 +981,8 @@ html:has(.site-plan-dialog[open]) {
 .site-plan-view {
   min-width: 0;
   padding: clamp(.55rem, 2vw, 1.3rem);
-  border: 1px solid var(--line);
   background: white;
+  border: 0;
 }
 
 .site-plan-view h3 {
@@ -1839,14 +1808,23 @@ p.contact-intro {
   .history-steps {
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: min(76vw, 16rem);
+    grid-auto-columns: 100%;
+    gap: 0;
     overflow-x: auto;
-    scroll-snap-type: x proximity;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0;
+    overscroll-behavior-inline: contain;
+    touch-action: pan-x;
     padding-bottom: .65rem;
+    scrollbar-width: thin;
   }
 
   .history-steps li {
     scroll-snap-align: start;
+  }
+
+  .history-arrow {
+    display: none;
   }
 
   .scale-layout {
@@ -2137,33 +2115,6 @@ p.contact-intro {
     font-size: clamp(1.5rem, 7vw, 2rem);
   }
 
-  .site-plans .floor-stage {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: .6rem;
-    margin-inline: 0;
-  }
-
-  .site-plan-views {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-
-  .site-plans .floor-arrow {
-    position: static;
-    transform: none;
-    grid-row: 2;
-  }
-
-  .site-plans .floor-arrow--previous {
-    grid-column: 1;
-    justify-self: end;
-  }
-
-  .site-plans .floor-arrow--next {
-    grid-column: 2;
-    justify-self: start;
-  }
 }
 
 @media (max-width: 430px) {

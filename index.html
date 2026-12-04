@@ -10,8 +10,8 @@
   <title>Омск Диджитал — технопарк в&nbsp;центре Омска</title>
   <link rel="icon" href="./favicon.svg">
   <link rel="stylesheet" href="./fonts.css">
-  <link rel="stylesheet" href="./style.css?v=85cb2bce39">
-  <script src="./app.js?v=659a678b30" defer></script>
+  <link rel="stylesheet" href="./style.css?v=529f9c7c8c">
+  <script src="./app.js?v=fc3d509c8e" defer></script>
 </head>
 
 <body>
@@ -189,7 +189,8 @@
           <h2 id="history-title">Строим будущее с&nbsp;уважением к&nbsp;прошлому</h2>
         </div>
         <p class="history-intro">Работайте в&nbsp;месте с&nbsp;историей</p>
-        <ol class="history-steps" aria-label="История места" tabindex="0" role="list">
+        <div class="history-slider">
+          <ol class="history-steps" aria-label="История места" tabindex="0" role="list">
           <li>
             <figure>
               <img class="media-frame" src="./assets/omsk-history-workshops.jpg" width="561" height="374"
@@ -225,7 +226,8 @@
                 разработки технологий вместе с нашими резидентами.</figcaption>
             </figure>
           </li>
-        </ol>
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -280,16 +282,8 @@
           </div>
           <span class="floor-status visually-hidden" role="status"></span>
         </fieldset>
-        <dialog class="content-dialog plan-dialog" aria-labelledby="plan-dialog-title">
-          <div class="plan-dialog-header">
-            <h3 id="plan-dialog-title"></h3>
-            <button class="quiet-control" type="button" data-plan-zoom aria-pressed="false">Увеличить</button>
-            <form method="dialog"><button class="quiet-control" type="submit" autofocus>Закрыть</button></form>
-          </div>
-          <p class="plan-dialog-note">Здесь показаны отдельные помещения и их проектные площади. Доступность и условия
-            аренды уточняются.</p>
-          <div class="plan-dialog-scroll" tabindex="0" role="region" aria-label="Изображение плана"></div>
-        </dialog>
+        <p class="plan-note">Здесь показаны отдельные помещения и их проектные площади. Доступность и условия
+          аренды уточняются.</p>
         <section class="building-systems" aria-labelledby="building-systems-title">
           <h3 id="building-systems-title">Инженерная инфраструктура</h3>
           <p>В&nbsp;проекте предусмотрены единые стандарты технического оснащения сети технопарков.</p>
@@ -366,126 +360,126 @@
                 <img class="site-plan-image" src="./assets/site-plans/sheet-01.webp" width="2400" height="1150"
                   alt="Генплан территории" loading="lazy">
                 <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-01.webp"
-                    data-site-plan-title="Генплан территории">Увеличить схему</a></p>
+                    data-plan-title="Генплан территории">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-02">
                 <h3>Движение транспорта в&nbsp;будни</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-02.webp" width="2400" height="1150"
                   alt="Движение транспорта в будни" loading="lazy">
                 <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-02.webp"
-                    data-site-plan-title="Движение транспорта в&nbsp;будни">Увеличить схему</a></p>
+                    data-plan-title="Движение транспорта в&nbsp;будни">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-03">
                 <h3>Движение транспорта во&nbsp;время мероприятий</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-03.webp" width="2400" height="1150"
                   alt="Движение транспорта во время мероприятий" loading="lazy">
                 <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-03.webp"
-                    data-site-plan-title="Движение транспорта во&nbsp;время мероприятий">Увеличить схему</a></p>
+                    data-plan-title="Движение транспорта во&nbsp;время мероприятий">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-04">
                 <h3>Движение пешеходов</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-04.webp" width="2400" height="1150"
                   alt="Движение пешеходов" loading="lazy">
                 <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-04.webp"
-                    data-site-plan-title="Движение пешеходов">Увеличить схему</a></p>
+                    data-plan-title="Движение пешеходов">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-05">
                 <h3>Проход с&nbsp;улицы Гусарова</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-05.webp" width="2400" height="1698"
                   alt="Проход с улицы Гусарова" loading="lazy">
                 <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-05.webp"
-                    data-site-plan-title="Проход с&nbsp;улицы Гусарова">Увеличить схему</a></p>
+                    data-plan-title="Проход с&nbsp;улицы Гусарова">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-06">
                 <h3>Вырубка и компенсационная посадка</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-06.webp" width="2400" height="1698"
                   alt="Вырубка и компенсационная посадка" loading="lazy">
                 <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-06.webp"
-                    data-site-plan-title="Вырубка и компенсационная посадка">Увеличить схему</a></p>
+                    data-plan-title="Вырубка и компенсационная посадка">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-07">
                 <h3>Размещение торговых объектов и деревьев</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-07.webp" width="2400" height="1150"
                   alt="Размещение торговых объектов и деревьев" loading="lazy">
                 <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-07.webp"
-                    data-site-plan-title="Размещение торговых объектов и деревьев">Увеличить схему</a></p>
+                    data-plan-title="Размещение торговых объектов и деревьев">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-08">
                 <h3>Использование территории зимой</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-08.webp" width="2400" height="1698"
                   alt="Использование территории зимой" loading="lazy">
                 <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-08.webp"
-                    data-site-plan-title="Использование территории зимой">Увеличить схему</a></p>
+                    data-plan-title="Использование территории зимой">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-09">
                 <h3>Зона мероприятий с&nbsp;шатром</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-09.webp" width="2400" height="1698"
                   alt="Зона мероприятий с шатром" loading="lazy">
                 <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-09.webp"
-                    data-site-plan-title="Зона мероприятий с&nbsp;шатром">Увеличить схему</a></p>
+                    data-plan-title="Зона мероприятий с&nbsp;шатром">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-10">
                 <h3>Зона мероприятий со&nbsp;сценой</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-10.webp" width="2400" height="1698"
                   alt="Зона мероприятий со сценой" loading="lazy">
                 <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-10.webp"
-                    data-site-plan-title="Зона мероприятий со&nbsp;сценой">Увеличить схему</a></p>
+                    data-plan-title="Зона мероприятий со&nbsp;сценой">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-11">
                 <h3>Всесезонная терраса</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-11.webp" width="2400" height="1698"
                   alt="Всесезонная терраса" loading="lazy">
                 <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-11.webp"
-                    data-site-plan-title="Всесезонная терраса">Увеличить схему</a></p>
+                    data-plan-title="Всесезонная терраса">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-12">
                 <h3>Ландшафт и пешеходные дорожки</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-12.webp" width="2400" height="1698"
                   alt="Ландшафт и пешеходные дорожки" loading="lazy">
                 <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-12.webp"
-                    data-site-plan-title="Ландшафт и пешеходные дорожки">Увеличить схему</a></p>
+                    data-plan-title="Ландшафт и пешеходные дорожки">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-13">
                 <h3>Освещение главной дорожки</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-13.webp" width="2400" height="1698"
                   alt="Освещение главной дорожки" loading="lazy">
                 <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-13.webp"
-                    data-site-plan-title="Освещение главной дорожки">Увеличить схему</a></p>
+                    data-plan-title="Освещение главной дорожки">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-14">
                 <h3>Освещение и навигация в&nbsp;сквере</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-14.webp" width="2400" height="1698"
                   alt="Освещение и навигация в сквере" loading="lazy">
                 <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-14.webp"
-                    data-site-plan-title="Освещение и навигация в&nbsp;сквере">Увеличить схему</a></p>
+                    data-plan-title="Освещение и навигация в&nbsp;сквере">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-15">
                 <h3>Скамейки и вазоны</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-15.webp" width="2400" height="1698"
                   alt="Скамейки и вазоны" loading="lazy">
                 <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-15.webp"
-                    data-site-plan-title="Скамейки и вазоны">Увеличить схему</a></p>
+                    data-plan-title="Скамейки и вазоны">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-16">
                 <h3>Зона спорта и отдыха</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-16.webp" width="2400" height="1698"
                   alt="Зона спорта и отдыха" loading="lazy">
                 <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-16.webp"
-                    data-site-plan-title="Зона спорта и отдыха">Увеличить схему</a></p>
+                    data-plan-title="Зона спорта и отдыха">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-17">
                 <h3>Оформление ограждения</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-17.webp" width="2400" height="1698"
                   alt="Оформление ограждения" loading="lazy">
                 <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-17.webp"
-                    data-site-plan-title="Оформление ограждения">Увеличить схему</a></p>
+                    data-plan-title="Оформление ограждения">Увеличить схему</a></p>
               </article>
               <article class="site-plan-view" id="site-plan-18">
                 <h3>Площадка для&nbsp;контейнеров ТКО</h3>
                 <img class="site-plan-image" src="./assets/site-plans/sheet-18.webp" width="2400" height="1698"
                   alt="Площадка для контейнеров ТКО" loading="lazy">
                 <p class="plan-actions"><a class="quiet-link" href="./assets/site-plans/sheet-18.webp"
-                    data-site-plan-title="Площадка для&nbsp;контейнеров ТКО">Увеличить схему</a></p>
+                    data-plan-title="Площадка для&nbsp;контейнеров ТКО">Увеличить схему</a></p>
               </article>
             </div>
             <button class="floor-arrow floor-arrow--next" type="button" data-carousel-step="1"
@@ -493,11 +487,11 @@
           </div>
           <span class="visually-hidden" role="status"></span>
         </fieldset>
-        <dialog class="site-plan-dialog" aria-label="Генплан">
-          <form method="dialog" class="site-plan-controls">
+        <dialog class="plan-viewer" aria-label="Просмотр плана">
+          <form method="dialog" class="plan-viewer-controls">
             <button type="submit" class="quiet-control" autofocus>Закрыть</button>
           </form>
-          <div class="site-plan-viewport" tabindex="0" role="region" aria-label="Изображение генплана"></div>
+          <div class="plan-viewer-viewport" tabindex="0" role="region" aria-label="Изображение плана"></div>
         </dialog>
       </div>
     </section>

@@ -89,11 +89,27 @@ function setupCarousel(carousel) {
   let autoplayTimer;
   let visible = !('IntersectionObserver' in window);
 
+  function syncArrowBounds() {
+    const activeView = views[current];
+    const image = activeView?.querySelector('img');
+    if (!image || !stage) return;
+    const stageRect = stage.getBoundingClientRect();
+    const imageRect = image.getBoundingClientRect();
+    const top = imageRect.top - stageRect.top;
+    stage.querySelectorAll('[data-carousel-step]').forEach(button => {
+      button.style.setProperty('--floor-arrow-top', `${top}px`);
+      button.style.setProperty('--floor-arrow-height', `${imageRect.height}px`);
+    });
+  }
+
   views.forEach((view, index) => {
     view.classList.toggle('is-active', index === current);
     view.inert = index !== current;
   });
   carousel.classList.add(picker ? 'site-plans--enhanced' : 'floor-plans--enhanced');
+  views.forEach(view => view.querySelector('img')?.addEventListener('load', syncArrowBounds));
+  window.addEventListener('resize', syncArrowBounds, { passive: true });
+  requestAnimationFrame(syncArrowBounds);
 
   function updateSelection() {
     if (picker) picker.selectedIndex = current;
@@ -115,6 +131,7 @@ function setupCarousel(carousel) {
     incoming.inert = false;
     current = index;
     updateSelection();
+    syncArrowBounds();
     if (announce) status.textContent = picker ? controls[index].textContent : controls[index].getAttribute('aria-label');
     if (motion.matches || !incoming.animate) return;
 
@@ -234,41 +251,67 @@ function setupCarousel(carousel) {
 
 document.querySelectorAll('[data-carousel]').forEach(setupCarousel);
 
-const planDialog = document.querySelector('.plan-dialog');
-if (typeof planDialog.showModal === 'function') {
-  const planTitle = planDialog.querySelector('#plan-dialog-title');
-  const planScroll = planDialog.querySelector('.plan-dialog-scroll');
-  const planZoom = planDialog.querySelector('[data-plan-zoom]');
-  const planImage = new Image();
-  planImage.className = 'media-frame';
-  let planOpener;
+const historySlider = document.querySelector('.history-slider');
+if (historySlider) {
+  const track = historySlider.querySelector('.history-steps');
+  const slides = [...track.children];
+  const mobile = matchMedia('(max-width: 950px)');
+  let current = 0;
+  let wheelLocked = false;
+  let wheelTimer;
 
-  function setPlanZoom(zoomed) {
-    planZoom.setAttribute('aria-pressed', String(zoomed));
-    planScroll.classList.toggle('is-zoomed', zoomed);
-    if (!zoomed) planScroll.scrollTo(0, 0);
+  function updateCurrent(index) {
+    current = Math.max(0, Math.min(index, slides.length - 1));
   }
 
-  document.querySelectorAll('[data-plan-title]').forEach(link => {
-    link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      planOpener = link;
-      planTitle.textContent = link.dataset.planTitle;
-      planImage.alt = link.dataset.planTitle;
-      planImage.src = link.href;
-      planScroll.append(planImage);
-      planDialog.showModal();
-      setPlanZoom(false);
-    });
+  function showHistory(index, behavior = motion.matches ? 'auto' : 'smooth') {
+    updateCurrent(index);
+    track.scrollTo({ left: slides[current].offsetLeft, behavior });
+  }
+
+  function syncFromScroll() {
+    if (!mobile.matches || !track.clientWidth) return;
+    const nearest = slides.reduce((best, slide, index) => {
+      const distance = Math.abs(slide.offsetLeft - track.scrollLeft);
+      return distance < best.distance ? { distance, index } : best;
+    }, { distance: Infinity, index: current });
+    updateCurrent(nearest.index);
+  }
+
+  track.addEventListener('scroll', () => requestAnimationFrame(syncFromScroll), { passive: true });
+  track.addEventListener('wheel', event => {
+    if (!mobile.matches || wheelLocked || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    const direction = event.deltaY > 0 ? 1 : -1;
+    const next = Math.max(0, Math.min(current + direction, slides.length - 1));
+    if (next === current) return;
+    event.preventDefault();
+    wheelLocked = true;
+    showHistory(next);
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => { wheelLocked = false; }, 450);
+  }, { passive: false });
+
+  track.addEventListener('keydown', event => {
+    let next;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = current + 1;
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = current - 1;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = slides.length - 1;
+    else return;
+    event.preventDefault();
+    showHistory(next);
   });
-  planZoom.addEventListener('click', () => setPlanZoom(planZoom.getAttribute('aria-pressed') === 'false'));
-  planDialog.addEventListener('close', () => planOpener.focus({ preventScroll: true }));
+
+  mobile.addEventListener('change', () => {
+    if (!mobile.matches) updateCurrent(0);
+    else showHistory(current, 'auto');
+  });
 }
 
-const sitePlanDialog = document.querySelector('.site-plan-dialog');
-if (typeof sitePlanDialog.showModal === 'function') {
-  const viewport = sitePlanDialog.querySelector('.site-plan-viewport');
+// One fullscreen viewer for floor plans and site-plan sheets.
+function setupPlanViewer(dialog) {
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  const viewport = dialog.querySelector('.plan-viewer-viewport');
   const image = new Image();
   const pointers = new Map();
   let opener;
@@ -321,19 +364,19 @@ if (typeof sitePlanDialog.showModal === 'function') {
     return { x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 };
   }
 
-  document.querySelectorAll('[data-site-plan-title]').forEach(link => {
+  document.querySelectorAll('[data-plan-title]').forEach(link => {
     link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       opener = link;
-      const thumbnail = link.closest('.site-plan-view').querySelector('.site-plan-image');
+      const thumbnail = link.closest('article').querySelector('img');
       image.width = Number(thumbnail.getAttribute('width'));
       image.height = Number(thumbnail.getAttribute('height'));
-      image.alt = link.dataset.sitePlanTitle;
+      image.alt = link.dataset.planTitle;
       image.src = link.href;
-      sitePlanDialog.setAttribute('aria-label', image.alt);
-      sitePlanDialog.showModal();
+      dialog.setAttribute('aria-label', image.alt);
+      dialog.showModal();
       reset();
     });
   });
@@ -394,13 +437,20 @@ if (typeof sitePlanDialog.showModal === 'function') {
   });
 
   window.addEventListener('resize', () => {
-    if (sitePlanDialog.open) reset();
+    if (dialog.open) reset();
   });
-  sitePlanDialog.addEventListener('close', () => {
+  dialog.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    dialog.close();
+  });
+  dialog.addEventListener('close', () => {
     pointers.clear();
     opener.focus({ preventScroll: true });
   });
 }
+
+setupPlanViewer(document.querySelector('.plan-viewer'));
 
 if (!motion.matches && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
