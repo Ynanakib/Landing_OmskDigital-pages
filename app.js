@@ -76,7 +76,6 @@ if (typeof companyDialog.showModal === 'function') {
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function setupCarousel(carousel) {
-  const stage = carousel.querySelector('.floor-stage');
   const picker = carousel.querySelector('select');
   const controls = picker ? [...picker.options] : [...carousel.querySelectorAll('input[type="radio"]')];
   const views = controls.map(control => document.getElementById(picker ? control.value : control.getAttribute('aria-controls')));
@@ -89,27 +88,11 @@ function setupCarousel(carousel) {
   let autoplayTimer;
   let visible = !('IntersectionObserver' in window);
 
-  function syncArrowBounds() {
-    const activeView = views[current];
-    const image = activeView?.querySelector('img');
-    if (!image || !stage) return;
-    const stageRect = stage.getBoundingClientRect();
-    const imageRect = image.getBoundingClientRect();
-    const top = imageRect.top - stageRect.top;
-    stage.querySelectorAll('[data-carousel-step]').forEach(button => {
-      button.style.setProperty('--floor-arrow-top', `${top}px`);
-      button.style.setProperty('--floor-arrow-height', `${imageRect.height}px`);
-    });
-  }
-
   views.forEach((view, index) => {
     view.classList.toggle('is-active', index === current);
     view.inert = index !== current;
   });
   carousel.classList.add(picker ? 'site-plans--enhanced' : 'floor-plans--enhanced');
-  views.forEach(view => view.querySelector('img')?.addEventListener('load', syncArrowBounds));
-  window.addEventListener('resize', syncArrowBounds, { passive: true });
-  requestAnimationFrame(syncArrowBounds);
 
   function updateSelection() {
     if (picker) picker.selectedIndex = current;
@@ -131,7 +114,6 @@ function setupCarousel(carousel) {
     incoming.inert = false;
     current = index;
     updateSelection();
-    syncArrowBounds();
     if (announce) status.textContent = picker ? controls[index].textContent : controls[index].getAttribute('aria-label');
     if (motion.matches || !incoming.animate) return;
 
@@ -244,7 +226,7 @@ function setupCarousel(carousel) {
       visible = entry.isIntersecting;
       scheduleAutoplay();
     });
-    observer.observe(stage);
+    observer.observe(carousel.querySelector('.floor-stage'));
   }
   scheduleAutoplay();
 }
@@ -355,6 +337,14 @@ function setupPlanViewer(dialog) {
     render();
   }
 
+  function zoomFromCenter(factor) {
+    zoom(factor, { x: viewport.clientWidth / 2, y: viewport.clientHeight / 2 });
+  }
+
+  dialog.querySelectorAll('[data-plan-zoom]').forEach(button => {
+    button.addEventListener('click', () => zoomFromCenter(button.dataset.planZoom === 'in' ? 1.25 : 1 / 1.25));
+  });
+
   function position(event) {
     const { left, top } = viewport.getBoundingClientRect();
     return { x: event.clientX - left, y: event.clientY - top };
@@ -429,7 +419,7 @@ function setupPlanViewer(dialog) {
     } else if (event.key === '0') {
       reset();
     } else if (['+', '=', '-'].includes(event.key)) {
-      zoom(event.key === '-' ? 1 / 1.25 : 1.25, { x: viewport.clientWidth / 2, y: viewport.clientHeight / 2 });
+      zoomFromCenter(event.key === '-' ? 1 / 1.25 : 1.25);
     } else {
       return;
     }

@@ -10,11 +10,49 @@
   <title>Омск Диджитал — технопарк в&nbsp;центре Омска</title>
   <link rel="icon" href="./favicon.svg">
   <link rel="stylesheet" href="./fonts.css">
-  <link rel="stylesheet" href="./style.css?v=b07ee5b680">
-  <script src="./app.js?v=fc3d509c8e" defer></script>
+  <link rel="stylesheet" href="./style.css?v=a1eeb32db0">
+  <script src="./app.js?v=127d755f9d" defer></script>
 </head>
 
 <body>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="wifi" viewBox="0 0 24 24">
+      <path d="M3 9a14 14 0 0 1 18 0M6 12a9 9 0 0 1 12 0m-9 3a4.5 4.5 0 0 1 6 0"/>
+      <circle cx="12" cy="18.5" r=".7"/>
+    </symbol>
+    <symbol id="air" viewBox="0 0 24 24">
+      <path d="M3 7h12a2.5 2.5 0 1 0-2.5-2.5M3 12h16a2 2 0 1 1-2 2m-14 3h8a2 2 0 1 1-2 2"/>
+    </symbol>
+    <symbol id="shield" viewBox="0 0 24 24">
+      <path d="M12 3 4.5 6v5.5c0 4 3.2 7.5 7.5 9.5 4.3-2 7.5-5.5 7.5-9.5V6L12 3Z"/>
+      <path d="m8.5 12 2.2 2.2 4.8-4.8"/>
+    </symbol>
+    <symbol id="services" viewBox="0 0 24 24">
+      <rect x="3" y="6" width="18" height="14" rx="1"/>
+      <path d="M8 6V3.5h8V6M3 12h18m-11 0v2h4v-2"/>
+    </symbol>
+    <symbol id="people" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3"/>
+      <path d="M3.5 19v-2a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v2m1-14a3 3 0 0 1 0 6m2 2.3a4 4 0 0 1 3 3.9V19"/>
+    </symbol>
+    <symbol id="building" viewBox="0 0 24 24">
+      <path d="M3 21h18M5 21V4h10v17m0-12h4v12M8 8h4m-4 4h4m-4 4h4m5-3v1m0 3v1"/>
+    </symbol>
+    <symbol id="support" viewBox="0 0 24 24">
+      <path d="M13 21H5V3h9l5 5v4m-5-9v5h5M8 12h5m-5 4h3m4 2h6m-3-3v6"/>
+    </symbol>
+    <symbol id="education" viewBox="0 0 24 24">
+      <path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v5c3 3.5 9 3.5 12 0v-5m4-2v7"/>
+    </symbol>
+    <symbol id="pin" viewBox="0 0 24 24">
+      <path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z"/>
+      <circle cx="12" cy="10" r="2.5"/>
+    </symbol>
+    <symbol id="bus" viewBox="0 0 24 24">
+      <rect x="5" y="3" width="14" height="15" rx="2"/>
+      <path d="M5 11h14M8 18v3m8-3v3m-8-7h1m6 0h1"/>
+    </symbol>
+  </svg>
   <a class="skip" href="#main">К&nbsp;содержанию</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -25,7 +63,8 @@
         <a href="#ecosystem">Возможности</a>
         <a href="#residency">Резидентство</a>
       </nav>
-      <a class="button button-accent button-small" href="#contact">Связаться</a>
+      <a class="button button-accent button-small" href="https://forms.yandex.ru/u/6af1bbe049af472e31f0cf36"
+            target="_blank" rel="noopener noreferrer">Связаться</a>
     </div>
   </header>
   <main id="main">
@@ -34,7 +73,10 @@
         <div class="hero-copy">
           <h1 id="hero-title">Омск <span>Диджитал</span></h1>
           <p class="hero-address"><span class="marker" aria-hidden="true"></span> Омск, Чернышевского, 2</p>
-          <a class="button button-accent" href="#residency">Стать резидентом</a>
+          <div class="hero-actions">
+            <a class="button button-accent" href="#residency">Стать резидентом</a>
+            <a class="button button-light" href="#contact">Стать партнёром</a>
+          </div>
         </div>
         <figure class="hero-image">
           <img src="./assets/omsk-facade.png" width="1200" height="896"
@@ -120,13 +162,12 @@
             <summary>
               <span class="project-company-logo"><img class="logo-telecom" src="./assets/er-telecom.jpg" width="366"
                   height="85" alt="ЭР-Телеком Холдинг"></span>
-              <span class="project-company-role">Якорный резидент</span>
+              <span class="project-company-role">Партнёр проекта</span>
               <span class="project-company-toggle" aria-hidden="true">+</span>
             </summary>
             <div class="project-company-note">
               <strong>ЭР&#8209;Телеком Холдинг</strong>
-              <p>Один из&nbsp;крупнейших российских интернет&#8209;провайдеров. Предоставляет проводной интернет и
-                платное телевидение.</p>
+              <p>Предоставляет услуги связи и разрабатывает решения для&nbsp;промышленного интернета вещей и автоматизации зданий.</p>
               <a class="quiet-control company-profile-link" href="#company-profile-telecom"
                 data-company-profile>Подробнее</a>
             </div>
@@ -163,13 +204,9 @@
             </div>
           </article>
           <article class="company-profile" id="company-profile-telecom">
-            <h3>ЭР&#8209;Телеком Холдинг – якорный резидент проекта</h3>
+            <h3>ЭР&#8209;Телеком Холдинг — партнёр проекта</h3>
             <div class="company-profile-content">
-              <ul class="company-ranks" role="list">
-                <li><strong>№1</strong> в&nbsp;России по&nbsp;средней скорости доступа проводного Интернета.</li>
-                <li><strong>№2</strong> 2&#8209;е место среди&nbsp;национальных интернет&#8209;провайдеров.</li>
-                <li><strong>№3</strong> 3&#8209;е место среди&nbsp;операторов платного ТВ.</li>
-              </ul>
+              <p>Направления работы холдинга включают сети связи и передачи данных, промышленный интернет вещей и автоматизацию зданий. Эти технологии помогают предприятиям собирать данные с&nbsp;оборудования и управлять инженерными системами.</p>
             </div>
           </article>
         </div>
@@ -188,7 +225,7 @@
         <div class="section-heading">
           <h2 id="history-title">Строим будущее с&nbsp;уважением к&nbsp;прошлому</h2>
         </div>
-        <p class="history-intro">Работайте в&nbsp;месте с&nbsp;историей</p>
+        <p class="history-intro">Технопарк создаётся в&nbsp;историческом корпусе завода имени Н.&nbsp;Г.&nbsp;Козицкого. Реконструкция сохраняет промышленную архитектуру и даёт зданию новую роль — здесь будут работать технологические компании.</p>
         <div class="history-slider">
           <ol class="history-steps" aria-label="История места" tabindex="0" role="list">
           <li>
@@ -222,8 +259,7 @@
             <figure>
               <img class="media-frame" src="./assets/omsk-history-technopark.jpg" width="560" height="378"
                 alt="Проектный вид восстановленного корпуса «Омск Диджитал»" loading="lazy">
-              <figcaption><strong>Сегодня</strong> — мы сохраняем историческое наследие завода и продолжаем традиции
-                разработки технологий вместе с нашими резидентами.</figcaption>
+              <figcaption><strong>Сегодня</strong> — исторический корпус завода становится основой технопарка «Омск Диджитал».</figcaption>
             </figure>
           </li>
           </ol>
@@ -239,8 +275,6 @@
         <fieldset class="floor-plans" data-carousel data-autoplay>
           <legend class="visually-hidden">Выберите планировку</legend>
           <div class="floor-stage">
-            <button class="floor-arrow floor-arrow--previous" type="button" data-carousel-step="-1"
-              aria-label="Предыдущий план" aria-controls="floor-views" hidden>‹</button>
             <div class="floor-views" id="floor-views">
               <article class="floor-view" id="plan-1">
                 <img class="plan-image" src="./assets/floor-1-detail.svg" width="1200" height="700"
@@ -267,54 +301,57 @@
                     data-plan-title="4 этаж · Помещения и проектные площади">Увеличить план 4&#8209;го этажа</a></p>
               </article>
             </div>
+            <button class="floor-arrow floor-arrow--previous" type="button" data-carousel-step="-1"
+              aria-label="Предыдущий план" aria-controls="floor-views" hidden>‹</button>
             <button class="floor-arrow floor-arrow--next" type="button" data-carousel-step="1"
               aria-label="Следующий план" aria-controls="floor-views" hidden>›</button>
-          </div>
-          <div class="floor-options">
-            <label title="1 этаж"><input type="radio" name="floor" id="floor-1" aria-label="1 этаж"
-                aria-controls="plan-1" checked><span class="floor-dot" aria-hidden="true"></span></label>
-            <label title="2 этаж"><input type="radio" name="floor" id="floor-2" aria-label="2 этаж"
-                aria-controls="plan-2"><span class="floor-dot" aria-hidden="true"></span></label>
-            <label title="3 этаж"><input type="radio" name="floor" id="floor-3" aria-label="3 этаж"
-                aria-controls="plan-3"><span class="floor-dot" aria-hidden="true"></span></label>
-            <label title="4 этаж"><input type="radio" name="floor" id="floor-4" aria-label="4 этаж"
-                aria-controls="plan-4"><span class="floor-dot" aria-hidden="true"></span></label>
+            <div class="floor-options">
+              <label title="1 этаж"><input type="radio" name="floor" id="floor-1" aria-label="1 этаж"
+                  aria-controls="plan-1" checked><span class="floor-dot" aria-hidden="true"></span></label>
+              <label title="2 этаж"><input type="radio" name="floor" id="floor-2" aria-label="2 этаж"
+                  aria-controls="plan-2"><span class="floor-dot" aria-hidden="true"></span></label>
+              <label title="3 этаж"><input type="radio" name="floor" id="floor-3" aria-label="3 этаж"
+                  aria-controls="plan-3"><span class="floor-dot" aria-hidden="true"></span></label>
+              <label title="4 этаж"><input type="radio" name="floor" id="floor-4" aria-label="4 этаж"
+                  aria-controls="plan-4"><span class="floor-dot" aria-hidden="true"></span></label>
+            </div>
           </div>
           <span class="floor-status visually-hidden" role="status"></span>
         </fieldset>
-        <p class="plan-note">Здесь показаны отдельные помещения и их проектные площади. Доступность и условия
-          аренды уточняются.</p>
+        <p class="plan-note">На&nbsp;схемах указаны проектные площади помещений. Контуры показаны схематично. Границы аренды, доступность помещений и условия размещения уточняются индивидуально.</p>
         <section class="building-systems" aria-labelledby="building-systems-title">
           <h3 id="building-systems-title">Инженерная инфраструктура</h3>
-          <p>В&nbsp;проекте предусмотрены единые стандарты технического оснащения сети технопарков.</p>
+          <p>Ниже — проектные решения. Готовность систем и условия их использования уточняются при обсуждении размещения.</p>
           <ul role="list">
             <li>
               <svg class="icon" aria-hidden="true">
-                <use href="./assets/icons.svg#air"></use>
+                <use href="#air"></use>
               </svg>
               <p class="label">Комфорт</p>
               <h4>Вентиляция и кондиционирование</h4>
             </li>
             <li>
               <svg class="icon" aria-hidden="true">
-                <use href="./assets/icons.svg#services"></use>
+                <use href="#services"></use>
               </svg>
               <p class="label">Сервисы</p>
               <h4>Управляющая компания и сервис «одного окна»</h4>
             </li>
             <li>
               <svg class="icon" aria-hidden="true">
-                <use href="./assets/icons.svg#shield"></use>
+                <use href="#shield"></use>
               </svg>
               <p class="label">Безопасность</p>
-              <h4>Пожаротушение, системы безопасности и пути эвакуации</h4>
+              <h4>Пожарная безопасность</h4>
+              <p>Проект предусматривает пожаротушение и пути эвакуации. Тип оборудования уточняется.</p>
             </li>
-            <li>
+            <li class="building-system-feature">
               <svg class="icon" aria-hidden="true">
-                <use href="./assets/icons.svg#wifi"></use>
+                <use href="#wifi"></use>
               </svg>
-              <p class="label">Скорость</p>
-              <h4>Серверные, умные системы управления и высокоскоростной интернет</h4>
+              <p class="label">Цифровая инфраструктура</p>
+              <h4>Высокоскоростной интернет</h4>
+              <p>Проект предусматривает серверные помещения и систему управления инженерными системами здания.</p>
             </li>
           </ul>
         </section>
@@ -352,8 +389,6 @@
             </select>
           </div>
           <div class="floor-stage">
-            <button class="floor-arrow floor-arrow--previous" type="button" data-carousel-step="-1"
-              aria-label="Предыдущая схема генплана" aria-controls="site-plan-views" hidden>‹</button>
             <div class="site-plan-views" id="site-plan-views">
               <article class="site-plan-view" id="site-plan-01">
                 <h3>Генплан территории</h3>
@@ -482,6 +517,8 @@
                     data-plan-title="Площадка для&nbsp;контейнеров ТКО">Увеличить схему</a></p>
               </article>
             </div>
+            <button class="floor-arrow floor-arrow--previous" type="button" data-carousel-step="-1"
+              aria-label="Предыдущая схема генплана" aria-controls="site-plan-views" hidden>‹</button>
             <button class="floor-arrow floor-arrow--next" type="button" data-carousel-step="1"
               aria-label="Следующая схема генплана" aria-controls="site-plan-views" hidden>›</button>
           </div>
@@ -489,6 +526,8 @@
         </fieldset>
         <dialog class="plan-viewer" aria-label="Просмотр плана">
           <form method="dialog" class="plan-viewer-controls">
+            <button type="button" class="quiet-control" data-plan-zoom="out" aria-label="Уменьшить масштаб">−</button>
+            <button type="button" class="quiet-control" data-plan-zoom="in" aria-label="Увеличить масштаб">+</button>
             <button type="submit" class="quiet-control" autofocus>Закрыть</button>
           </form>
           <div class="plan-viewer-viewport" tabindex="0" role="region" aria-label="Изображение плана"></div>
@@ -504,46 +543,46 @@
         </div>
         <ul class="opportunities" role="list">
           <li><svg class="icon" aria-hidden="true">
-              <use href="./assets/icons.svg#services"></use>
+              <use href="#services"></use>
             </svg>
             <p class="label">Сервисы</p>
             <h3>Управляющая компания и «одно окно»</h3>
             <p>Единая точка обращения по&nbsp;операционным вопросам резидентов.</p>
           </li>
           <li><svg class="icon" aria-hidden="true">
-              <use href="./assets/icons.svg#people"></use>
+              <use href="#people"></use>
             </svg>
             <p class="label">Сообщество</p>
             <h3>Деловые связи, клубы и мероприятия</h3>
             <p>Профильные клубы и регулярные встречи для&nbsp;обмена опытом и поиска партнёров.</p>
           </li>
           <li><svg class="icon" aria-hidden="true">
-              <use href="./assets/icons.svg#people"></use>
+              <use href="#people"></use>
             </svg>
             <p class="label">Партнёрство</p>
-            <h3>Точка встречи с&nbsp;предприятиями России и мира</h3>
-            <p>Место для&nbsp;знакомства, делового общения и развития сотрудничества.</p>
+            <h3>Точка встречи с&nbsp;реальным сектором</h3>
+            <p>Резиденты смогут знакомиться с&nbsp;предприятиями Омской области, других регионов России и зарубежных стран, искать заказчиков и обсуждать совместные проекты и внедрение технологий.</p>
           </li>
           <li><svg class="icon" aria-hidden="true">
-              <use href="./assets/icons.svg#building"></use>
+              <use href="#building"></use>
             </svg>
             <p class="label">Инфраструктура</p>
-            <h3>Удобное размещение и инфраструктура</h3>
-            <p>Конгресс&#8209;центр и переговорные для&nbsp;конференций, встреч и презентаций. Технопарк — точка притяжения и развития города: вокруг строятся новые жилые комплексы и реставрируются исторические здания.</p>
+            <h3>Пространства для&nbsp;работы и встреч</h3>
+            <p>В&nbsp;проекте предусмотрены офисы, переговорные и конгресс&#8209;центр. Команды смогут работать, принимать гостей и проводить презентации в&nbsp;одном здании.</p>
           </li>
           <li><svg class="icon" aria-hidden="true">
-              <use href="./assets/icons.svg#support"></use>
+              <use href="#support"></use>
             </svg>
             <p class="label">Меры поддержки</p>
             <h3>Навигация по&nbsp;льготам и субсидиям</h3>
             <p>Помощь в&nbsp;подборе и получении государственных мер поддержки.</p>
           </li>
           <li><svg class="icon" aria-hidden="true">
-              <use href="./assets/icons.svg#education"></use>
+              <use href="#education"></use>
             </svg>
             <p class="label">Кадры</p>
             <h3>Партнёрство с&nbsp;вузами Омска</h3>
-            <p>Сотрудничество с&nbsp;профильными университетами для&nbsp;подготовки специалистов.</p>
+            <p>Планируем сотрудничество с&nbsp;профильными вузами для&nbsp;подготовки специалистов.</p>
           </li>
         </ul>
       </div>
@@ -556,11 +595,15 @@
           <p class="label">Визуализации</p>
         </div>
         <figure class="architecture-gallery">
-          <img class="media-frame architecture-main" src="./assets/omsk-render-perspective.webp" width="1536"
-            height="885" alt="Угловой вид на кирпичный корпус технопарка и благоустроенную территорию" loading="lazy">
+          <div class="architecture-main architecture-haze">
+            <img class="media-frame" src="./assets/omsk-render-perspective.webp" width="1536"
+              height="885" alt="Угловой вид на кирпичный корпус технопарка и благоустроенную территорию" loading="lazy">
+          </div>
           <div class="architecture-details">
-            <img class="media-frame" src="./assets/omsk-render-facade.webp" width="878" height="495"
-              alt="Вид на фасад технопарка со стороны площади" loading="lazy">
+            <div class="architecture-facade architecture-haze">
+              <img class="media-frame" src="./assets/omsk-render-facade.webp" width="878" height="495"
+                alt="Вид на фасад технопарка со стороны площади" loading="lazy">
+            </div>
             <img class="media-frame" src="./assets/omsk-render-aerial.webp" width="874" height="495"
               alt="Вид сверху на корпус, внутренний двор и парковку" loading="lazy">
           </div>
@@ -573,6 +616,7 @@
       <div class="shell">
         <div class="section-heading">
           <h2 id="network-title">Мы развиваем сеть частных технопарков</h2>
+          <p>«Омск Диджитал» входит в&nbsp;сеть, которую развивает команда Morion Digital. При создании площадки в&nbsp;Омске мы опираемся на&nbsp;опыт действующего технопарка в&nbsp;Перми.</p>
         </div>
         <div class="network-layout">
           <div>
@@ -732,7 +776,8 @@
         </ol>
         <div class="residency-next">
           <p>Условия размещения обсуждаем индивидуально.</p>
-          <a class="button button-light" href="#contact">Обсудить размещение</a>
+          <a class="button button-light" href="https://forms.yandex.ru/u/6af1bbe049af472e31f0cf36"
+            target="_blank" rel="noopener noreferrer">Обсудить размещение</a>
         </div>
       </div>
     </section>
@@ -752,7 +797,7 @@
           </figure>
           <ul class="location-benefits icon-list" role="list">
             <li><svg class="icon" aria-hidden="true">
-                <use href="./assets/icons.svg#pin"></use>
+                <use href="#pin"></use>
               </svg>
               <div>
                 <h3>Центральная локация</h3>
@@ -760,7 +805,7 @@
               </div>
             </li>
             <li><svg class="icon" aria-hidden="true">
-                <use href="./assets/icons.svg#building"></use>
+                <use href="#building"></use>
               </svg>
               <div>
                 <h3>Новая точка притяжения</h3>
@@ -768,7 +813,7 @@
               </div>
             </li>
             <li><svg class="icon" aria-hidden="true">
-                <use href="./assets/icons.svg#bus"></use>
+                <use href="#bus"></use>
               </svg>
               <div>
                 <h3>Транспортная доступность</h3>
@@ -776,11 +821,11 @@
               </div>
             </li>
             <li><svg class="icon" aria-hidden="true">
-                <use href="./assets/icons.svg#services"></use>
+                <use href="#services"></use>
               </svg>
               <div>
-                <h3>Развитая среда</h3>
-                <p>Рядом рынок, магазины, торговые центры, аптеки и банкоматы.</p>
+                <h3>Жильё и городские сервисы рядом</h3>
+                <p>В&nbsp;пешей доступности есть жильё, магазины и аптеки. Район развивается: на&nbsp;пересечении улиц Октябрьской и Чернышевского запланирован новый жилой комплекс.</p>
               </div>
             </li>
           </ul>
@@ -797,24 +842,24 @@
           <ul class="contact-audiences">
             <li class="contact-element">
               <svg class="icon" aria-hidden="true">
-                <use href="./assets/icons.svg#building"></use>
+                <use href="#building"></use>
               </svg>
-              <h3>Резиденты</h3>
-              <p>Офисы и лаборатории для&nbsp;высокотехнологичного бизнеса.</p>
+              <h3>Предприятия питания</h3>
+              <p>Приглашаем кафе, рестораны и другие предприятия общепита обсудить размещение на&nbsp;площадке.</p>
             </li>
             <li class="contact-element">
               <svg class="icon" aria-hidden="true">
-                <use href="./assets/icons.svg#services"></use>
+                <use href="#services"></use>
               </svg>
-              <h3>Инфраструктурные арендаторы</h3>
-              <p>Площадки для&nbsp;деловых, бытовых и социальных услуг.</p>
+              <h3>Сервисные компании</h3>
+              <p>Ищем партнёров, которые смогут оказывать повседневные и деловые услуги резидентам.</p>
             </li>
             <li class="contact-element">
               <svg class="icon" aria-hidden="true">
-                <use href="./assets/icons.svg#people"></use>
+                <use href="#people"></use>
               </svg>
-              <h3>Профильные партнёры</h3>
-              <p>Организация мероприятий и совместных проектов.</p>
+              <h3>Промышленные предприятия</h3>
+              <p>Приглашаем обсуждать задачи производства, пилотные проекты и внедрение разработок резидентов.</p>
             </li>
           </ul>
 
@@ -839,8 +884,7 @@
             <div class="contact-details">
               <img class="contact-logo" src="./assets/omsk-logo.png" width="193" height="85" alt="Омск Диджитал"
                 loading="lazy">
-              <p class="contact-intro">Готовы обсудить и зафиксировать условия размещения на&nbsp;этапе создания
-                технопарка.</p>
+              <p class="contact-intro">Расскажите о&nbsp;вашей компании и предложении. Обсудим размещение или совместный проект.</p>
             </div>
           </div>
         </div>
